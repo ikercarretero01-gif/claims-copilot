@@ -2,7 +2,7 @@
 
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fase 4 de 8 completada.
+**Estado:** en construcción · fases 0-5 completadas.
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -15,8 +15,8 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 2 | Identificación de cliente, póliza y siniestro (reglas + agente con herramientas) | ✅ |
 | 3 | RAG sobre las condiciones generales con citas y reglas de cobertura en código | ✅ |
 | 4 | Grafo LangGraph: anonimización, hechos, reglas de negocio, borrador y aprobación humana | ✅ |
-| 5 | Lectura de adjuntos (PDF e imágenes) | ⏳ |
-| 6 | API, cola, worker y panel del gestor | |
+| 5 | Lectura de facturas y presupuestos (Gemini multimodal / Azure Document Intelligence) con validación en código | ✅ (parcial) |
+| 6 | API, cola, worker y panel del gestor | ⏳ |
 | 7 | Evaluación completa y observabilidad | |
 | 8 | Despliegue en Azure con IaC y CI/CD | |
 
@@ -80,6 +80,19 @@ Evaluación de extremo a extremo en desarrollo (31 emails, entrada real de cada 
 
 El único caso fallido (un intento de manipulación clasificado como consulta de estado) se escala igualmente: la detección de manipulación está en las reglas, no depende de la clasificación.
 
+### Adjuntos: facturas y presupuestos
+
+Enfoque híbrido según el tipo de adjunto. Para facturas y presupuestos se usa **Azure AI Document Intelligence** (modelo `prebuilt-invoice`, confianza por campo, región UE) si está configurado y **Gemini multimodal** en caso contrario; ambos tras la misma interfaz. Independientemente del motor, el código **valida** cada documento: NIF/CIF con su dígito de control, base + IVA = total, IVA coherente con el tipo y fecha no posterior a la recepción. Si el cliente no indica un importe, se toma del documento (y activa la regla del perito).
+
+Medido sobre 7 documentos sintéticos en dos versiones (escaneado y foto de móvil con giro, sombra y ruido), dos de ellos con errores deliberados:
+
+| Motor | Campos correctos | Valores incorrectos devueltos | Errores deliberados detectados | Falsas alarmas |
+|---|---|---|---|---|
+| Gemini | 100 % (14/14 documentos) | 0 | 2/2 | 0 |
+| Azure Document Intelligence | pendiente (requiere el recurso F0, gratuito) | | | |
+
+Los documentos sintéticos son limpios y mecanografiados: el 100 % indica que la tubería funciona, no que vaya a acertar igual con facturas manuscritas o muy deterioradas. Pendiente: fotos de daños (coherencia con lo que cuenta el cliente, nunca para decidir).
+
 ## Ejecutar
 
 ```bash
@@ -88,6 +101,7 @@ python -m venv .venv
 pip install -e ".[dev]"
 python scripts/generate_data.py          # datos sintéticos (deterministas)
 python scripts/build_index.py            # índice de las condiciones (embeddings, capa gratuita)
+python scripts/generate_attachments.py   # facturas y presupuestos sintéticos
 pytest                                   # tests, sin red ni LLM
 python scripts/run_case.py e044 --decision aprobar   # un caso completo con Gemini (necesita GEMINI_API_KEY en .env)
 python evals/eval_pipeline.py --split dev          # evaluación de extremo a extremo

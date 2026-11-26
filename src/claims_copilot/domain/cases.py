@@ -32,6 +32,7 @@ class Flag(StrEnum):
     HIGH_AMOUNT = "importe_alto"                  # daños estimados > 3.000 € (perito)
     IDENTITY_NOT_VERIFIED = "identidad_no_verificada"  # remitente no coincide con el titular
     NOT_COVERED = "cobertura_no_incluida"         # lo que pide no entra en su modalidad
+    DOCUMENT_ISSUES = "documento_con_incidencias" # factura con totales o CIF que no cuadran
 
 
 class Attachment(BaseModel):

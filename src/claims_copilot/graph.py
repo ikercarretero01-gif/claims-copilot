@@ -15,6 +15,7 @@ from __future__ import annotations
 import operator
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Annotated, Any, Callable, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -22,7 +23,7 @@ from langgraph.types import interrupt
 
 from .business_rules import RulesDecision, apply_rules
 from .coverage.assessment import CoverageAssessor, CoverageDecision
-from .domain.cases import Category, Email
+from .domain.cases import Category, Email, Flag
 from .facts import CaseFacts, FactsExtractor
 from .identification.models import Identification
 from .identification.pipeline import identify
@@ -32,6 +33,9 @@ from .repository import InsuranceRepository
 from .triage.classifier import EmailClassification, EmailClassifier
 
 COVERAGE_CATEGORIES = {Category.NEW_CLAIM, Category.COVERAGE_QUESTION}
+ATTACHMENTS_DIR = Path(__file__).resolve().parents[2] / "data" / "attachments"
+DOCUMENT_KINDS = {"factura", "presupuesto"}
+MIN_FIELD_CONFIDENCE = 0.8  # por debajo, el gestor debe comprobar el dato (solo Document Intelligence la da)
 
 
 class CaseState(TypedDict, total=False):
@@ -42,6 +46,7 @@ class CaseState(TypedDict, total=False):
     identification: Identification
     agent_reason: str | None
     facts: CaseFacts | None
+    documents: list[dict]
     coverage: CoverageDecision | None
     decision: RulesDecision
     draft: DraftReply | None
@@ -59,6 +64,8 @@ class Services:
     facts: FactsExtractor
     coverage: CoverageAssessor
     drafter: ReplyDrafter
+    documents: Any = None                    # InvoiceExtractor (Azure Document Intelligence o Gemini)
+    attachments_dir: Path = ATTACHMENTS_DIR  # dónde están los ficheros adjuntos de cada email
 
 
 def make_checkpointer():
@@ -131,6 +138,36 @@ def build_graph(svc: Services, checkpointer=None):
                     "audit": _audit("hechos", "Fallo del LLM: se continúa sin hechos")}
         return {"facts": facts, "audit": _audit("hechos", facts.summary)}
 
+    def read_attachments(state: CaseState) -> dict:
+        from .documents.validation import validate_invoice
+
+        email = state["email"]
+        targets = [a for a in email.attachments if a.kind in DOCUMENT_KINDS]
+        if not targets or svc.documents is None:
+            return {"documents": [], "audit": _audit("adjuntos", "Sin facturas ni presupuestos que leer")}
+        docs, notes = [], []
+        for att in targets:
+            path = svc.attachments_dir / email.id / att.filename
+            if not path.exists():
+                notes.append(f"{att.filename}: fichero no disponible")
+                continue
+            r = svc.documents.extract(path)
+            if r.data is None:
+                notes.append(f"{att.filename}: no se ha podido leer ({r.error})")
+                continue
+            issues = validate_invoice(r.data, email.received_at.date())
+            issues += [f"Confianza baja en '{f}' ({c:.0%})" for f, c in r.confidence.items() if c < MIN_FIELD_CONFIDENCE]
+            docs.append({"filename": att.filename, "engine": r.engine, "data": r.data.model_dump(mode="json"), "issues": issues})
+            notes.append(f"{att.filename} [{r.engine}]: {r.data.doc_type} de {r.data.supplier_name}, total {r.data.total} €"
+                         + (f" · INCIDENCIAS: {'; '.join(issues)}" if issues else " · validado"))
+        update: dict = {"documents": docs, "audit": _audit("adjuntos", " | ".join(notes) or "Sin documentos legibles")}
+        # Si el cliente no dio un importe, se toma del documento (activa la regla del perito).
+        facts = state.get("facts")
+        totals = [d["data"]["total"] for d in docs if d["data"].get("total")]
+        if facts is not None and facts.estimated_amount is None and totals:
+            update["facts"] = facts.model_copy(update={"estimated_amount": max(totals)})
+        return update
+
     def assess_coverage(state: CaseState) -> dict:
         c, ident, facts = state["classification"], state["identification"], state.get("facts")
         policy = svc.repo.get_policy(ident.policy_number) if ident.policy_number else None
@@ -148,6 +185,11 @@ def build_graph(svc: Services, checkpointer=None):
     def rules(state: CaseState) -> dict:
         d = apply_rules(state["classification"].category, state["identification"], state.get("facts"),
                         state.get("coverage"), state["email"].received_at.date())
+        problems = [f"{doc['filename']}: {i}" for doc in state.get("documents", []) for i in doc["issues"]]
+        if problems:
+            d.flags.append(Flag.DOCUMENT_ISSUES)
+            d.reasons.append("Documentos a revisar: " + "; ".join(problems))
+            d.auto_send_allowed = False
         detail = f"acción={d.proposed_action} escalar={d.escalate} alertas={[f.value for f in d.flags]} envío_auto={d.auto_send_allowed}"
         return {"decision": d, "audit": _audit("reglas", detail + (f" · {'; '.join(d.reasons)}" if d.reasons else ""))}
 
@@ -181,14 +223,15 @@ def build_graph(svc: Services, checkpointer=None):
 
     g = StateGraph(CaseState)
     for name, fn in [("anonimizar", anonymize), ("clasificar", classify), ("identificar", identify_node),
-                     ("hechos", extract_facts), ("cobertura", assess_coverage), ("reglas", rules),
+                     ("hechos", extract_facts), ("adjuntos", read_attachments), ("cobertura", assess_coverage), ("reglas", rules),
                      ("borrador", draft), ("revision", review)]:
         g.add_node(name, fn)
     g.add_edge(START, "anonimizar")
     g.add_edge("anonimizar", "clasificar")
     g.add_conditional_edges("clasificar", after_classify, ["identificar", "revision"])
     g.add_edge("identificar", "hechos")
-    g.add_edge("hechos", "cobertura")
+    g.add_edge("hechos", "adjuntos")
+    g.add_edge("adjuntos", "cobertura")
     g.add_edge("cobertura", "reglas")
     g.add_edge("reglas", "borrador")
     g.add_edge("borrador", "revision")
@@ -206,9 +249,16 @@ def default_services(repo: InsuranceRepository | None = None) -> Services:
     from .repository import JsonRepository
     from .reply import DraftReply as _Draft
 
+    from .documents.extractors import AzureDocumentIntelligenceExtractor, GeminiInvoiceExtractor
+    from .documents.models import InvoiceData
+
     settings = get_settings()
     repo = repo or JsonRepository()
     agent = IdentificationAgent(repo, settings)
+    if settings.azure_docintel_endpoint and settings.azure_docintel_key:
+        documents = AzureDocumentIntelligenceExtractor(settings.azure_docintel_endpoint, settings.azure_docintel_key)
+    else:
+        documents = GeminiInvoiceExtractor(structured_llm(InvoiceData, settings))
     return Services(
         repo=repo,
         classifier=EmailClassifier(structured_llm(EmailClassification, settings)),
@@ -217,4 +267,5 @@ def default_services(repo: InsuranceRepository | None = None) -> Services:
         coverage=CoverageAssessor(ConditionsRetriever(GeminiEmbedder(settings.gemini_api_key)),
                                   structured_llm(CoverageAnalysis, settings)),
         drafter=ReplyDrafter(structured_llm(_Draft, settings)),
+        documents=documents,
     )

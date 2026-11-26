@@ -76,7 +76,7 @@ def test_new_claim_pauses_for_review_and_llm_never_sees_personal_data(repo):
 
     done = app.invoke(Command(resume={"decision": "aprobar", "reviewer": "gestor1"}), cfg)
     assert done["status"] == "aprobado"
-    assert [a["node"] for a in done["audit"]] == ["anonimizar", "clasificar", "identificar", "hechos",
+    assert [a["node"] for a in done["audit"]] == ["anonimizar", "clasificar", "identificar", "hechos", "adjuntos",
                                                  "cobertura", "reglas", "borrador", "revision"]
 
 
@@ -126,3 +126,27 @@ def test_not_at_fault_collision_is_routed_to_claim_against_third_party(repo):
     assert routed.coverage == Coverage.LEGAL_DEFENSE and "CIDE" in reason
     at_fault, reason = route_by_fault(analysis, policy, Category.NEW_CLAIM, CaseFacts(other_vehicle_involved=True, customer_at_fault=True))
     assert at_fault.coverage == Coverage.OWN_DAMAGE and reason is None
+
+
+def test_attachments_are_read_validated_and_feed_the_amount_rule(repo, tmp_path):
+    from claims_copilot.documents.models import ExtractionResult, InvoiceData
+
+    (tmp_path / "c1").mkdir()
+    (tmp_path / "c1" / "presupuesto.pdf").write_bytes(b"pdf")
+
+    class FakeExtractor:
+        def extract(self, path):
+            return ExtractionResult(engine="fake", data=InvoiceData(
+                doc_type="presupuesto", supplier_tax_id="B12345678",  # CIF inválido a propósito
+                base_amount=4000, vat_rate=21, vat_amount=840, total=4840))
+
+    rec = Recorder(coverage=covered(), facts=CaseFacts(summary="incendio"))  # el cliente no da importe
+    svc = services(repo, rec)
+    svc.documents, svc.attachments_dir = FakeExtractor(), tmp_path
+    email = Email.model_validate({"id": "c1", "received_at": "2026-11-20T10:00:00", "from": "godoyteresa@example.com",
+                                  "subject": "Incendio", "body": "Adjunto presupuesto",
+                                  "attachments": [{"filename": "presupuesto.pdf", "kind": "presupuesto"}]})
+    out = build_graph(svc, make_checkpointer()).invoke({"email": email}, {"configurable": {"thread_id": "c9"}})
+    assert out["facts"].estimated_amount == 4840                      # importe tomado del documento
+    assert Flag.HIGH_AMOUNT in out["decision"].flags and out["decision"].escalate
+    assert Flag.DOCUMENT_ISSUES in out["decision"].flags              # CIF inválido detectado

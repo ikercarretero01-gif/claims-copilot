@@ -18,6 +18,11 @@ class Settings(BaseSettings):
     llm_temperature: float = 0.0
     llm_timeout_s: float = 60.0
 
+    # Azure AI Document Intelligence (nivel gratuito F0). Si no se configura,
+    # los adjuntos se leen con Gemini.
+    azure_docintel_endpoint: str | None = None
+    azure_docintel_key: str | None = None
+
     @property
     def model_chain(self) -> list[str]:
         return [m.strip() for m in self.llm_models.split(",") if m.strip()]

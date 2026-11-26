@@ -1,0 +1,160 @@
+[
+  {
+    "doc_id": "d01",
+    "email_id": "e001",
+    "filename": "factura_fontanero.pdf",
+    "files": {
+      "escaneado": "e001\\d01_escaneado.png",
+      "foto": "e001\\d01_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Fontanería Levante S.L.",
+      "supplier_tax_id": "B53487120",
+      "number": "F-2026/0412",
+      "issue_date": "2026-11-19",
+      "concept": "Reparación urgente de tubería bajo fregadero y sustitución de latiguillos",
+      "base_amount": 314.05,
+      "vat_rate": 21.0,
+      "vat_amount": 65.95,
+      "total": 380.0
+    },
+    "expected_problems": []
+  },
+  {
+    "doc_id": "d02",
+    "email_id": "e033",
+    "filename": "factura.pdf",
+    "files": {
+      "escaneado": "e033\\d02_escaneado.png",
+      "foto": "e033\\d02_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Instalaciones Hidráulicas Turia S.L.",
+      "supplier_tax_id": "B96115407",
+      "number": "IHT-26-1187",
+      "issue_date": "2026-11-12",
+      "concept": "Localización de fuga y reparación de bajante en baño",
+      "base_amount": 165.29,
+      "vat_rate": 21.0,
+      "vat_amount": 34.71,
+      "total": 200.0
+    },
+    "expected_problems": []
+  },
+  {
+    "doc_id": "d03",
+    "email_id": "e007",
+    "filename": "presupuesto_cocina.pdf",
+    "files": {
+      "escaneado": "e007\\d03_escaneado.png",
+      "foto": "e007\\d03_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "presupuesto",
+      "supplier_name": "Cocinas y Reformas del Mediterráneo S.L.",
+      "supplier_tax_id": "B04573291",
+      "number": "P-2026-118",
+      "issue_date": "2026-11-20",
+      "concept": "Sustitución completa de mobiliario de cocina, campana, horno y pintura de techo",
+      "base_amount": 7024.79,
+      "vat_rate": 21.0,
+      "vat_amount": 1475.21,
+      "total": 8500.0
+    },
+    "expected_problems": []
+  },
+  {
+    "doc_id": "d04",
+    "email_id": null,
+    "filename": "factura_cristaleria.pdf",
+    "files": {
+      "escaneado": "extra\\d04_escaneado.png",
+      "foto": "extra\\d04_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Cristalería Segura S.L.",
+      "supplier_tax_id": "B22190342",
+      "number": "CS/2026/0098",
+      "issue_date": "2026-11-03",
+      "concept": "Sustitución de cristal de ventana de salón 120x90 con climalit",
+      "base_amount": 247.93,
+      "vat_rate": 21.0,
+      "vat_amount": 52.07,
+      "total": 300.0
+    },
+    "expected_problems": []
+  },
+  {
+    "doc_id": "d05",
+    "email_id": null,
+    "filename": "factura_reforma_iva10.pdf",
+    "files": {
+      "escaneado": "extra\\d05_escaneado.png",
+      "foto": "extra\\d05_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Reformas Albufera S.L.",
+      "supplier_tax_id": "B77302818",
+      "number": "RA-0451",
+      "issue_date": "2026-10-30",
+      "concept": "Reparación de techo de baño dañado por filtración (vivienda habitual)",
+      "base_amount": 600.0,
+      "vat_rate": 10.0,
+      "vat_amount": 60.0,
+      "total": 660.0
+    },
+    "expected_problems": []
+  },
+  {
+    "doc_id": "d06",
+    "email_id": null,
+    "filename": "factura_mal_sumada.pdf",
+    "files": {
+      "escaneado": "extra\\d06_escaneado.png",
+      "foto": "extra\\d06_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Electricidad Benlloch S.L.",
+      "supplier_tax_id": "B33029174",
+      "number": "EB-2026-77",
+      "issue_date": "2026-11-10",
+      "concept": "Sustitución de cuadro eléctrico",
+      "base_amount": 500.0,
+      "vat_rate": 21.0,
+      "vat_amount": 105.0,
+      "total": 650.0
+    },
+    "expected_problems": [
+      "suma"
+    ]
+  },
+  {
+    "doc_id": "d07",
+    "email_id": null,
+    "filename": "factura_cif_invalido.pdf",
+    "files": {
+      "escaneado": "extra\\d07_escaneado.png",
+      "foto": "extra\\d07_foto.jpg"
+    },
+    "expected": {
+      "doc_type": "factura",
+      "supplier_name": "Servicios Técnicos Vinalopó S.L.",
+      "supplier_tax_id": "B12345678",
+      "number": "STV-310",
+      "issue_date": "2026-11-08",
+      "concept": "Reparación de caldera",
+      "base_amount": 200.0,
+      "vat_rate": 21.0,
+      "vat_amount": 42.0,
+      "total": 242.0
+    },
+    "expected_problems": [
+      "cif"
+    ]
+  }
+]

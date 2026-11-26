@@ -1,0 +1,293 @@
+{
+  "summary": {
+    "engine": "gemini",
+    "documents": 14,
+    "field_accuracy": {
+      "supplier_name": 1.0,
+      "supplier_tax_id": 1.0,
+      "number": 1.0,
+      "issue_date": 1.0,
+      "base_amount": 1.0,
+      "vat_amount": 1.0,
+      "total": 1.0
+    },
+    "all_fields_ok": 1.0,
+    "invented_values": 0,
+    "broken_detected": 1.0,
+    "false_alarms": 0,
+    "by_variant": {
+      "escaneado": 1.0,
+      "foto": 1.0
+    }
+  },
+  "rows": [
+    {
+      "doc": "d01",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d01",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d02",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d02",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d03",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d03",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d04",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d04",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d05",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d05",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [],
+      "expected_problems": [],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d06",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [
+        "Base (500.00) + IVA (105.00) no suma el total (650.00)"
+      ],
+      "expected_problems": [
+        "suma"
+      ],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d06",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [
+        "Base (500.00) + IVA (105.00) no suma el total (650.00)"
+      ],
+      "expected_problems": [
+        "suma"
+      ],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d07",
+      "variant": "escaneado",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [
+        "El NIF/CIF del emisor (B12345678) no es válido"
+      ],
+      "expected_problems": [
+        "cif"
+      ],
+      "confidence": {},
+      "error": null
+    },
+    {
+      "doc": "d07",
+      "variant": "foto",
+      "fields": {
+        "supplier_name": true,
+        "supplier_tax_id": true,
+        "number": true,
+        "issue_date": true,
+        "base_amount": true,
+        "vat_amount": true,
+        "total": true
+      },
+      "invented": [],
+      "issues": [
+        "El NIF/CIF del emisor (B12345678) no es válido"
+      ],
+      "expected_problems": [
+        "cif"
+      ],
+      "confidence": {},
+      "error": null
+    }
+  ]
+}
