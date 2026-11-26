@@ -26,6 +26,14 @@ def _chat_model(name: str, settings: Settings) -> ChatGoogleGenerativeAI:
     )
 
 
+def chat_models(settings: Settings | None = None) -> list[ChatGoogleGenerativeAI]:
+    """La cadena de modelos, en orden de preferencia (para usar con herramientas)."""
+    settings = settings or get_settings()
+    if not settings.gemini_api_key:
+        raise LLMNotConfigured("Falta GEMINI_API_KEY en el fichero .env")
+    return [_chat_model(name, settings) for name in settings.model_chain]
+
+
 def structured_llm(schema: type[BaseModel], settings: Settings | None = None) -> Runnable:
     """Modelo que devuelve `{"raw": mensaje, "parsed": objeto, "parsing_error": ...}`.
 

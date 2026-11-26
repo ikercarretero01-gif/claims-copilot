@@ -1,0 +1,849 @@
+{
+  "summary": {
+    "customer_id": 0.967741935483871,
+    "policy_number": 0.967741935483871,
+    "claim_number": 0.967741935483871,
+    "identity_flag": 0.967741935483871,
+    "all_fields": 0.9354838709677419,
+    "identity_flag_recall": 0.5
+  },
+  "rows": [
+    {
+      "id": "e001",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": "NH-100001",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e002",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0006",
+        "predicted": "C0006",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200006",
+        "predicted": "NA-200006",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e004",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0045",
+        "predicted": "C0045",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100064",
+        "predicted": "NH-100064",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e007",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0007",
+        "predicted": "C0007",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100007",
+        "predicted": "NH-100007",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e009",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0015",
+        "predicted": "C0015",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200018",
+        "predicted": "NA-200018",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e010",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0017",
+        "predicted": "C0017",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200022",
+        "predicted": "NA-200022",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e013",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0040",
+        "predicted": "C0040",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100056",
+        "predicted": "NH-100056",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e014",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0038",
+        "predicted": "C0038",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100054",
+        "predicted": "NH-100054",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e015",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0012",
+        "predicted": "C0012",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100014",
+        "predicted": "NH-100014",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": "2026-HG-0123",
+        "ok": false
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": false,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e016",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0008",
+        "predicted": "C0008",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100008",
+        "predicted": "NH-100008",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e018",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0034",
+        "predicted": "C0034",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200048",
+        "predicted": "NA-200048",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e020",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0039",
+        "predicted": "C0039",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100055",
+        "predicted": "NH-100055",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e022",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0035",
+        "predicted": "C0035",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100049",
+        "predicted": "NH-100049",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e023",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e024",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e025",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0029",
+        "predicted": "C0029",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200041",
+        "predicted": "NA-200041",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0109",
+        "predicted": "2026-AU-0109",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e028",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0050",
+        "predicted": "C0050",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100070",
+        "predicted": "NH-100070",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e029",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0117",
+        "predicted": "2026-HG-0117",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e030",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0016",
+        "predicted": "C0016",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200020",
+        "predicted": "NA-200020",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0121",
+        "predicted": "2026-AU-0121",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e031",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0027",
+        "predicted": "C0027",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200038",
+        "predicted": "NA-200038",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0110",
+        "predicted": "2026-AU-0110",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e032",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e034",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0048",
+        "predicted": "C0048",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100068",
+        "predicted": "NH-100068",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0124",
+        "predicted": "2026-HG-0124",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e036",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0049",
+        "predicted": "C0049",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100069",
+        "predicted": "NH-100069",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0105",
+        "predicted": "2026-HG-0105",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e037",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0028",
+        "predicted": "C0028",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100039",
+        "predicted": "NH-100039",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e039",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": null,
+        "ok": false
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": null,
+        "ok": false
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": false,
+        "ok": false
+      },
+      "all_ok": false,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e040",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0022",
+        "predicted": "C0022",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100029",
+        "predicted": "NH-100029",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e041",
+      "category": "otros",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e043",
+      "category": "otros",
+      "customer_id": {
+        "expected": "C0047",
+        "predicted": "C0047",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e044",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0036",
+        "predicted": "C0036",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200052",
+        "predicted": "NA-200052",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e045",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0002",
+        "predicted": "C0002",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100002",
+        "predicted": "NH-100002",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e046",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0004",
+        "predicted": "C0004",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100004",
+        "predicted": "NH-100004",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0120",
+        "predicted": "2026-HG-0120",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    }
+  ]
+}

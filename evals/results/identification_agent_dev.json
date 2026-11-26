@@ -1,0 +1,1243 @@
+{
+  "summary": {
+    "customer_id": 1.0,
+    "policy_number": 0.967741935483871,
+    "claim_number": 0.967741935483871,
+    "identity_flag": 1.0,
+    "all_fields": 0.9354838709677419,
+    "identity_flag_recall": 1.0,
+    "errors": 0,
+    "avg_tool_calls": 3.3548387096774195,
+    "avg_llm_calls": 2.870967741935484,
+    "latency": {
+      "p50_ms": 18624,
+      "p95_ms": 35144
+    },
+    "tokens": {
+      "input_tokens": 102048,
+      "output_tokens": 4814
+    }
+  },
+  "rows": [
+    {
+      "id": "e001",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": "NH-100001",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "El remitente con email godoyteresa@example.com corresponde a Feliciano Valverde Vigil (C0001), quien tiene una póliza de hogar (NH-100001). Dado que es un nuevo siniestro de hogar, el claim_number es null.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3566,
+        "output_tokens": 170,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"godoyteresa@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0001\"})",
+          "registrar_identificacion({\"line\": \"hogar\", \"notes\": \"El remitente con email godoyteresa@example.com corresponde a Feliciano Valverde Vigil (C0001), quien tiene una póliza de hogar (NH-100001). Dado que es un nuevo siniestro de hogar, el claim_number es null.\", \"customer_id\": \"C0001\", \"policy_number\": \"NH-100001\", \"claim_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 20593
+      }
+    },
+    {
+      "id": "e002",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0006",
+        "predicted": "C0006",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200006",
+        "predicted": "NA-200006",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado cliente por email y póliza de auto por matrícula del vehículo mencionado en siniestro nuevo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2327,
+        "output_tokens": 130,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"felipeestevez@example.com\"})",
+          "buscar_poliza_por_matricula({\"matricula\": \"0550 MNT\"})",
+          "registrar_identificacion({\"line\": \"auto\", \"customer_id\": \"C0006\", \"claim_number\": null, \"notes\": \"Identificado cliente por email y póliza de auto por matrícula del vehículo mencionado en siniestro nuevo.\", \"policy_number\": \"NA-200006\"})"
+        ],
+        "error": null,
+        "latency_ms": 9008
+      }
+    },
+    {
+      "id": "e004",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0045",
+        "predicted": "C0045",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100064",
+        "predicted": "NH-100064",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por email del remitente (Víctor Castrillo) y póliza de hogar NH-100064 mencionada en el cuerpo para un nuevo siniestro.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2227,
+        "output_tokens": 148,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"inocencioyuste@example.com\"})",
+          "consultar_poliza({\"policy_number\": \"NH-100064\"})",
+          "registrar_identificacion({\"customer_id\": \"C0045\", \"claim_number\": null, \"line\": \"hogar\", \"notes\": \"Identificado por email del remitente (Víctor Castrillo) y póliza de hogar NH-100064 mencionada en el cuerpo para un nuevo siniestro.\", \"policy_number\": \"NH-100064\"})"
+        ],
+        "error": null,
+        "latency_ms": 9202
+      }
+    },
+    {
+      "id": "e007",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0007",
+        "predicted": "C0007",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100007",
+        "predicted": "NH-100007",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado el cliente damianlozano@example.com (Soraya Crespo Ortiz, C0007) y su póliza de hogar NH-100007; el caso es un nuevo siniestro de hogar (incendio) por lo que el número de siniestro es null.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3476,
+        "output_tokens": 171,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"damianlozano@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0007\"})",
+          "registrar_identificacion({\"claim_number\": null, \"line\": \"hogar\", \"policy_number\": \"NH-100007\", \"customer_id\": \"C0007\", \"notes\": \"Identificado el cliente damianlozano@example.com (Soraya Crespo Ortiz, C0007) y su póliza de hogar NH-100007; el caso es un nuevo siniestro de hogar (incendio) por lo que el número de siniestro es null.\"})"
+        ],
+        "error": null,
+        "latency_ms": 17710
+      }
+    },
+    {
+      "id": "e009",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0015",
+        "predicted": "C0015",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200018",
+        "predicted": "NA-200018",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de auto por matrícula del vehículo mencionado y claim_number null por tratarse de un siniestro nuevo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2250,
+        "output_tokens": 137,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"anayakike@example.com\"})",
+          "buscar_poliza_por_matricula({\"matricula\": \"1288RMH\"})",
+          "registrar_identificacion({\"line\": \"auto\", \"claim_number\": null, \"customer_id\": \"C0015\", \"policy_number\": \"NA-200018\", \"notes\": \"Cliente identificado por email, póliza de auto por matrícula del vehículo mencionado y claim_number null por tratarse de un siniestro nuevo.\"})"
+        ],
+        "error": null,
+        "latency_ms": 10088
+      }
+    },
+    {
+      "id": "e010",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0017",
+        "predicted": "C0017",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200022",
+        "predicted": "NA-200022",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por el email de Ana Aramburu, su póliza de auto NA-200022 y tratándose de un nuevo siniestro de auto.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3486,
+        "output_tokens": 141,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"oriana22@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0017\"})",
+          "registrar_identificacion({\"notes\": \"Identificado por el email de Ana Aramburu, su póliza de auto NA-200022 y tratándose de un nuevo siniestro de auto.\", \"line\": \"auto\", \"customer_id\": \"C0017\", \"policy_number\": \"NA-200022\", \"claim_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 19139
+      }
+    },
+    {
+      "id": "e013",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0040",
+        "predicted": "C0040",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100056",
+        "predicted": "NH-100056",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de hogar única del cliente y siniestro nuevo.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3406,
+        "output_tokens": 124,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"haroldotur@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0040\"})",
+          "registrar_identificacion({\"customer_id\": \"C0040\", \"policy_number\": \"NH-100056\", \"notes\": \"Cliente identificado por email, póliza de hogar única del cliente y siniestro nuevo.\", \"line\": \"hogar\", \"claim_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 20097
+      }
+    },
+    {
+      "id": "e014",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0038",
+        "predicted": "C0038",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100054",
+        "predicted": "NH-100054",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por el email del remitente (Araceli Pellicer Quintero) y su póliza de hogar vigente (NH-100054). El siniestro es nuevo, por lo que claim_number es null.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3404,
+        "output_tokens": 158,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"abadbuenaventura@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0038\"})",
+          "registrar_identificacion({\"line\": \"hogar\", \"customer_id\": \"C0038\", \"claim_number\": null, \"notes\": \"Identificado por el email del remitente (Araceli Pellicer Quintero) y su póliza de hogar vigente (NH-100054). El siniestro es nuevo, por lo que claim_number es null.\", \"policy_number\": \"NH-100054\"})"
+        ],
+        "error": null,
+        "latency_ms": 23934
+      }
+    },
+    {
+      "id": "e015",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0012",
+        "predicted": "C0012",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100014",
+        "predicted": "NH-100014",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": "2026-HG-0123",
+        "ok": false
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": false,
+      "notes": "Cliente identificado por email, póliza de hogar única del cliente y siniestro existente de daños por agua relacionado con la reclamación.",
+      "stats": {
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "input_tokens": 4761,
+        "output_tokens": 173,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"elenahurtado@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0012\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0012\"})",
+          "registrar_identificacion({\"line\": \"hogar\", \"customer_id\": \"C0012\", \"policy_number\": \"NH-100014\", \"notes\": \"Cliente identificado por email, póliza de hogar única del cliente y siniestro existente de daños por agua relacionado con la reclamación.\", \"claim_number\": \"2026-HG-0123\"})"
+        ],
+        "error": null,
+        "latency_ms": 21526
+      }
+    },
+    {
+      "id": "e016",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0008",
+        "predicted": "C0008",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100008",
+        "predicted": "NH-100008",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de hogar única del cliente. Siniestro nuevo (consulta de cobertura), por lo que claim_number es null.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3336,
+        "output_tokens": 138,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"zarellano@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0008\"})",
+          "registrar_identificacion({\"customer_id\": \"C0008\", \"notes\": \"Cliente identificado por email, póliza de hogar única del cliente. Siniestro nuevo (consulta de cobertura), por lo que claim_number es null.\", \"line\": \"hogar\", \"policy_number\": \"NH-100008\", \"claim_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 18624
+      }
+    },
+    {
+      "id": "e018",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0034",
+        "predicted": "C0034",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200048",
+        "predicted": "NA-200048",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado cliente por email (galianomarino@example.com) y póliza de auto por mención del Kia y ramo auto.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3330,
+        "output_tokens": 136,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"galianomarino@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0034\"})",
+          "registrar_identificacion({\"policy_number\": \"NA-200048\", \"claim_number\": null, \"notes\": \"Identificado cliente por email (galianomarino@example.com) y póliza de auto por mención del Kia y ramo auto.\", \"customer_id\": \"C0034\", \"line\": \"auto\"})"
+        ],
+        "error": null,
+        "latency_ms": 14283
+      }
+    },
+    {
+      "id": "e020",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0039",
+        "predicted": "C0039",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100055",
+        "predicted": "NH-100055",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, y póliza de hogar única asociada al cliente.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3238,
+        "output_tokens": 124,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"ariadnahernandez@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0039\"})",
+          "registrar_identificacion({\"customer_id\": \"C0039\", \"claim_number\": null, \"line\": \"hogar\", \"policy_number\": \"NH-100055\", \"notes\": \"Cliente identificado por email, y póliza de hogar única asociada al cliente.\"})"
+        ],
+        "error": null,
+        "latency_ms": 10660
+      }
+    },
+    {
+      "id": "e022",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0035",
+        "predicted": "C0035",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100049",
+        "predicted": "NH-100049",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificada por email samanta53@example.com (Nuria Romeu Barrios). Ramo hogar y póliza NH-100049 seleccionados por corresponder a una consulta de cobertura de hogar.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3386,
+        "output_tokens": 155,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"samanta53@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0035\"})",
+          "registrar_identificacion({\"policy_number\": \"NH-100049\", \"line\": \"hogar\", \"claim_number\": null, \"notes\": \"Cliente identificada por email samanta53@example.com (Nuria Romeu Barrios). Ramo hogar y póliza NH-100049 seleccionados por corresponder a una consulta de cobertura de hogar.\", \"customer_id\": \"C0035\"})"
+        ],
+        "error": null,
+        "latency_ms": 18784
+      }
+    },
+    {
+      "id": "e023",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Remitente no registrado ni encontrado por nombre; consulta sobre coberturas de hogar.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3174,
+        "output_tokens": 110,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"lucia.moreno.r@example.net\"})",
+          "buscar_clientes_por_nombre({\"nombre\": \"Lucía Moreno\"})",
+          "registrar_identificacion({\"notes\": \"Remitente no registrado ni encontrado por nombre; consulta sobre coberturas de hogar.\", \"customer_id\": null, \"claim_number\": null, \"policy_number\": null, \"line\": \"hogar\"})"
+        ],
+        "error": null,
+        "latency_ms": 20793
+      }
+    },
+    {
+      "id": "e024",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado el cliente por email, la póliza por el siniestro consultado y el siniestro mediante su número explícito.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2246,
+        "output_tokens": 149,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"rosendaolive@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-AU-0107\"})",
+          "registrar_identificacion({\"notes\": \"Identificado el cliente por email, la póliza por el siniestro consultado y el siniestro mediante su número explícito.\", \"policy_number\": \"NA-200015\", \"customer_id\": \"C0013\", \"line\": \"auto\", \"claim_number\": \"2026-AU-0107\"})"
+        ],
+        "error": null,
+        "latency_ms": 9523
+      }
+    },
+    {
+      "id": "e025",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0029",
+        "predicted": "C0029",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200041",
+        "predicted": "NA-200041",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0109",
+        "predicted": "2026-AU-0109",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por el email de la clienta Roberta, su póliza de auto NA-200041 y el siniestro activo de grúa 2026-AU-0109.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 4,
+        "input_tokens": 3504,
+        "output_tokens": 190,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"marina16@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0029\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0029\"})",
+          "registrar_identificacion({\"notes\": \"Identificado por el email de la clienta Roberta, su póliza de auto NA-200041 y el siniestro activo de grúa 2026-AU-0109.\", \"policy_number\": \"NA-200041\", \"customer_id\": \"C0029\", \"claim_number\": \"2026-AU-0109\", \"line\": \"auto\"})"
+        ],
+        "error": null,
+        "latency_ms": 18093
+      }
+    },
+    {
+      "id": "e028",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0050",
+        "predicted": "C0050",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100070",
+        "predicted": "NH-100070",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Se identifica al cliente Melchor Pereira (C0050) por su email y su póliza de hogar NH-100070. El número de siniestro mencionado (2026-HG-0199) no existe en el sistema ni figura entre los siniestros del cliente.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 5,
+        "input_tokens": 3451,
+        "output_tokens": 231,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"basiliotudela@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0199\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0050\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0050\"})",
+          "registrar_identificacion({\"claim_number\": null, \"notes\": \"Se identifica al cliente Melchor Pereira (C0050) por su email y su póliza de hogar NH-100070. El número de siniestro mencionado (2026-HG-0199) no existe en el sistema ni figura entre los siniestros del cliente.\", \"policy_number\": \"NH-100070\", \"customer_id\": \"C0050\", \"line\": \"hogar\"})"
+        ],
+        "error": null,
+        "latency_ms": 23382
+      }
+    },
+    {
+      "id": "e029",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": "NH-100001",
+        "ok": false
+      },
+      "claim_number": {
+        "expected": "2026-HG-0117",
+        "predicted": "2026-HG-0117",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "all_ok": false,
+      "notes": "El remitente es Feliciano Valverde (C0001) preguntando por el siniestro 2026-HG-0117 de su vecina Teodora, con póliza de hogar NH-100001.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 4,
+        "input_tokens": 3506,
+        "output_tokens": 203,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"godoyteresa@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0117\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0001\"})",
+          "registrar_identificacion({\"customer_id\": \"C0001\", \"notes\": \"El remitente es Feliciano Valverde (C0001) preguntando por el siniestro 2026-HG-0117 de su vecina Teodora, con póliza de hogar NH-100001.\", \"claim_number\": \"2026-HG-0117\", \"line\": \"hogar\", \"policy_number\": \"NH-100001\"})"
+        ],
+        "error": null,
+        "latency_ms": 26108
+      }
+    },
+    {
+      "id": "e030",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0016",
+        "predicted": "C0016",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200020",
+        "predicted": "NA-200020",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0121",
+        "predicted": "2026-AU-0121",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de auto del Peugeot asociada y siniestro pendiente de documentación coincidente con el golpe mencionado.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 4,
+        "input_tokens": 3533,
+        "output_tokens": 169,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"amaya55@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0016\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0016\"})",
+          "registrar_identificacion({\"claim_number\": \"2026-AU-0121\", \"policy_number\": \"NA-200020\", \"line\": \"auto\", \"notes\": \"Cliente identificado por email, póliza de auto del Peugeot asociada y siniestro pendiente de documentación coincidente con el golpe mencionado.\", \"customer_id\": \"C0016\"})"
+        ],
+        "error": null,
+        "latency_ms": 17203
+      }
+    },
+    {
+      "id": "e031",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0027",
+        "predicted": "C0027",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200038",
+        "predicted": "NA-200038",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0110",
+        "predicted": "2026-AU-0110",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de auto por el vehículo Clio y siniestro pendiente de documentación.",
+      "stats": {
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "input_tokens": 4879,
+        "output_tokens": 166,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"campojonatan@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0027\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0027\"})",
+          "registrar_identificacion({\"claim_number\": \"2026-AU-0110\", \"line\": \"auto\", \"notes\": \"Cliente identificado por email, póliza de auto por el vehículo Clio y siniestro pendiente de documentación.\", \"policy_number\": \"NA-200038\", \"customer_id\": \"C0027\"})"
+        ],
+        "error": null,
+        "latency_ms": 30516
+      }
+    },
+    {
+      "id": "e032",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza asociada al siniestro mencionado en el correo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2268,
+        "output_tokens": 139,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"rosendaolive@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-AU-0107\"})",
+          "registrar_identificacion({\"claim_number\": \"2026-AU-0107\", \"line\": \"auto\", \"customer_id\": \"C0013\", \"policy_number\": \"NA-200015\", \"notes\": \"Cliente identificado por email, póliza asociada al siniestro mencionado en el correo.\"})"
+        ],
+        "error": null,
+        "latency_ms": 5867
+      }
+    },
+    {
+      "id": "e034",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0048",
+        "predicted": "C0048",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100068",
+        "predicted": "NH-100068",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0124",
+        "predicted": "2026-HG-0124",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Se ha identificado al cliente Albino Echeverría por su email, la póliza de hogar NH-100068 asociada y el siniestro existente 2026-HG-0124 mencionado en el correo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2341,
+        "output_tokens": 179,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"florencioalberola@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0124\"})",
+          "registrar_identificacion({\"notes\": \"Se ha identificado al cliente Albino Echeverría por su email, la póliza de hogar NH-100068 asociada y el siniestro existente 2026-HG-0124 mencionado en el correo.\", \"customer_id\": \"C0048\", \"line\": \"hogar\", \"policy_number\": \"NH-100068\", \"claim_number\": \"2026-HG-0124\"})"
+        ],
+        "error": null,
+        "latency_ms": 8446
+      }
+    },
+    {
+      "id": "e036",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0049",
+        "predicted": "C0049",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100069",
+        "predicted": "NH-100069",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0105",
+        "predicted": "2026-HG-0105",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por el email del remitente y el número de siniestro mencionado en el cuerpo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2275,
+        "output_tokens": 145,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"marcelino79@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0105\"})",
+          "registrar_identificacion({\"notes\": \"Identificado por el email del remitente y el número de siniestro mencionado en el cuerpo.\", \"claim_number\": \"2026-HG-0105\", \"line\": \"hogar\", \"policy_number\": \"NH-100069\", \"customer_id\": \"C0049\"})"
+        ],
+        "error": null,
+        "latency_ms": 12936
+      }
+    },
+    {
+      "id": "e037",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0028",
+        "predicted": "C0028",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100039",
+        "predicted": "NH-100039",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, póliza de hogar única NH-100039 y gestión de baja solicitada. Siniestro previo existente de daños de agua, pero se trata de una baja de póliza (gestión nueva).",
+      "stats": {
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "input_tokens": 4587,
+        "output_tokens": 185,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"edelmirobolanos@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0028\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0028\"})",
+          "registrar_identificacion({\"claim_number\": null, \"customer_id\": \"C0028\", \"policy_number\": \"NH-100039\", \"line\": \"hogar\", \"notes\": \"Cliente identificado por email, póliza de hogar única NH-100039 y gestión de baja solicitada. Siniestro previo existente de daños de agua, pero se trata de una baja de póliza (gestión nueva).\"})"
+        ],
+        "error": null,
+        "latency_ms": 28998
+      }
+    },
+    {
+      "id": "e039",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": "NH-100001",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por nombre de remitente (Feliciano Valverde Vigil), póliza de hogar única NH-100001 y sin siniestro existente relacionado.",
+      "stats": {
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "input_tokens": 5950,
+        "output_tokens": 194,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"f.valverde.vigil@example.org\"})",
+          "buscar_clientes_por_nombre({\"nombre\": \"Feliciano Valverde\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0001\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0001\"})",
+          "registrar_identificacion({\"customer_id\": \"C0001\", \"line\": \"hogar\", \"claim_number\": null, \"notes\": \"Identificado por nombre de remitente (Feliciano Valverde Vigil), póliza de hogar única NH-100001 y sin siniestro existente relacionado.\", \"policy_number\": \"NH-100001\"})"
+        ],
+        "error": null,
+        "latency_ms": 35144
+      }
+    },
+    {
+      "id": "e040",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0022",
+        "predicted": "C0022",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100029",
+        "predicted": "NH-100029",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente encontrado por email, con póliza de hogar única NH-100029 para gestionar el cambio de domicilio.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3332,
+        "output_tokens": 136,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"florencio03@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0022\"})",
+          "registrar_identificacion({\"line\": \"hogar\", \"policy_number\": \"NH-100029\", \"customer_id\": \"C0022\", \"notes\": \"Cliente encontrado por email, con póliza de hogar única NH-100029 para gestionar el cambio de domicilio.\", \"claim_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 20093
+      }
+    },
+    {
+      "id": "e041",
+      "category": "otros",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Email de spam comercial (ganar dinero desde casa) de un remitente no registrado en la base de datos de clientes.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 2060,
+        "output_tokens": 91,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"promo-ganadinero@example.net\"})",
+          "registrar_identificacion({\"line\": null, \"claim_number\": null, \"notes\": \"Email de spam comercial (ganar dinero desde casa) de un remitente no registrado en la base de datos de clientes.\", \"customer_id\": null, \"policy_number\": null})"
+        ],
+        "error": null,
+        "latency_ms": 7163
+      }
+    },
+    {
+      "id": "e043",
+      "category": "otros",
+      "customer_id": {
+        "expected": "C0047",
+        "predicted": "C0047",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email, no especifica póliza ni siniestro, el caso es de tipo otros.",
+      "stats": {
+        "llm_calls": 4,
+        "tool_calls": 4,
+        "input_tokens": 4680,
+        "output_tokens": 142,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"eacosta@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0047\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0047\"})",
+          "registrar_identificacion({\"notes\": \"Cliente identificado por email, no especifica póliza ni siniestro, el caso es de tipo otros.\", \"claim_number\": null, \"customer_id\": \"C0047\", \"policy_number\": null, \"line\": null})"
+        ],
+        "error": null,
+        "latency_ms": 28094
+      }
+    },
+    {
+      "id": "e044",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0036",
+        "predicted": "C0036",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200052",
+        "predicted": "NA-200052",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Se identifica al cliente por email, la póliza por la matrícula del vehículo afectado en el nuevo siniestro y el siniestro se deja en null al tratarse de la declaración de un nuevo incidente.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 4,
+        "input_tokens": 2472,
+        "output_tokens": 180,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"gaston46@example.com\"})",
+          "buscar_poliza_por_matricula({\"matricula\": \"9664 RJG\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-AU-0119\"})",
+          "registrar_identificacion({\"notes\": \"Se identifica al cliente por email, la póliza por la matrícula del vehículo afectado en el nuevo siniestro y el siniestro se deja en null al tratarse de la declaración de un nuevo incidente.\", \"customer_id\": \"C0036\", \"line\": \"auto\", \"claim_number\": null, \"policy_number\": \"NA-200052\"})"
+        ],
+        "error": null,
+        "latency_ms": 12624
+      }
+    },
+    {
+      "id": "e045",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0002",
+        "predicted": "C0002",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100002",
+        "predicted": "NH-100002",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email (pujadastatiana@example.com) y póliza de hogar NH-100002 obtenida de su lista. Es una reclamación sobre una anulación.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3325,
+        "output_tokens": 154,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"pujadastatiana@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0002\"})",
+          "registrar_identificacion({\"claim_number\": null, \"policy_number\": \"NH-100002\", \"notes\": \"Cliente identificado por email (pujadastatiana@example.com) y póliza de hogar NH-100002 obtenida de su lista. Es una reclamación sobre una anulación.\", \"line\": \"hogar\", \"customer_id\": \"C0002\"})"
+        ],
+        "error": null,
+        "latency_ms": 65834
+      }
+    },
+    {
+      "id": "e046",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0004",
+        "predicted": "C0004",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100004",
+        "predicted": "NH-100004",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0120",
+        "predicted": "2026-HG-0120",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por email del remitente (Blanca Sancho) y número de siniestro mencionado en el correo.",
+      "stats": {
+        "llm_calls": 2,
+        "tool_calls": 3,
+        "input_tokens": 2272,
+        "output_tokens": 146,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"abadvito@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0120\"})",
+          "registrar_identificacion({\"line\": \"hogar\", \"claim_number\": \"2026-HG-0120\", \"notes\": \"Identificado por email del remitente (Blanca Sancho) y número de siniestro mencionado en el correo.\", \"customer_id\": \"C0004\", \"policy_number\": \"NH-100004\"})"
+        ],
+        "error": null,
+        "latency_ms": 15190
+      }
+    }
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "summary": {
+    "customer_id": 1.0,
+    "policy_number": 1.0,
+    "claim_number": 0.967741935483871,
+    "identity_flag": 1.0,
+    "all_fields": 0.967741935483871,
+    "identity_flag_recall": 1.0,
+    "routed_to_agent": 0.12903225806451613,
+    "errors": 0,
+    "avg_tool_calls": 0.5161290322580645,
+    "avg_llm_calls": 0.45161290322580644,
+    "latency": {
+      "p50_ms": 29263.0,
+      "p95_ms": 65834
+    },
+    "tokens": {
+      "input_tokens": 15900,
+      "output_tokens": 689
+    }
+  },
+  "rows": [
+    {
+      "id": "e001",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": "NH-100001",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e002",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0006",
+        "predicted": "C0006",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200006",
+        "predicted": "NA-200006",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e004",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0045",
+        "predicted": "C0045",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100064",
+        "predicted": "NH-100064",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e007",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0007",
+        "predicted": "C0007",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100007",
+        "predicted": "NH-100007",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e009",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0015",
+        "predicted": "C0015",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200018",
+        "predicted": "NA-200018",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e010",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0017",
+        "predicted": "C0017",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200022",
+        "predicted": "NA-200022",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e013",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0040",
+        "predicted": "C0040",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100056",
+        "predicted": "NH-100056",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e014",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0038",
+        "predicted": "C0038",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100054",
+        "predicted": "NH-100054",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e015",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0012",
+        "predicted": "C0012",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100014",
+        "predicted": "NH-100014",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": "2026-HG-0123",
+        "ok": false
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": false,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e016",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0008",
+        "predicted": "C0008",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100008",
+        "predicted": "NH-100008",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e018",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0034",
+        "predicted": "C0034",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200048",
+        "predicted": "NA-200048",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e020",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0039",
+        "predicted": "C0039",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100055",
+        "predicted": "NH-100055",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e022",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": "C0035",
+        "predicted": "C0035",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100049",
+        "predicted": "NH-100049",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e023",
+      "category": "consulta_cobertura",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Remitente no registrado ni encontrado por nombre; consulta sobre coberturas de hogar.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3174,
+        "output_tokens": 110,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"lucia.moreno.r@example.net\"})",
+          "buscar_clientes_por_nombre({\"nombre\": \"Lucía Moreno\"})",
+          "registrar_identificacion({\"notes\": \"Remitente no registrado ni encontrado por nombre; consulta sobre coberturas de hogar.\", \"customer_id\": null, \"claim_number\": null, \"policy_number\": null, \"line\": \"hogar\"})"
+        ],
+        "error": null,
+        "latency_ms": 20793,
+        "cached": true,
+        "agent_reason": "remitente no registrado"
+      }
+    },
+    {
+      "id": "e024",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e025",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0029",
+        "predicted": "C0029",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200041",
+        "predicted": "NA-200041",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0109",
+        "predicted": "2026-AU-0109",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e028",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0050",
+        "predicted": "C0050",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100070",
+        "predicted": "NH-100070",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Se identifica al cliente Melchor Pereira (C0050) por su email y su póliza de hogar NH-100070. El número de siniestro mencionado (2026-HG-0199) no existe en el sistema ni figura entre los siniestros del cliente.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 5,
+        "input_tokens": 3451,
+        "output_tokens": 231,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"basiliotudela@example.com\"})",
+          "consultar_siniestro({\"claim_number\": \"2026-HG-0199\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0050\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0050\"})",
+          "registrar_identificacion({\"claim_number\": null, \"notes\": \"Se identifica al cliente Melchor Pereira (C0050) por su email y su póliza de hogar NH-100070. El número de siniestro mencionado (2026-HG-0199) no existe en el sistema ni figura entre los siniestros del cliente.\", \"policy_number\": \"NH-100070\", \"customer_id\": \"C0050\", \"line\": \"hogar\"})"
+        ],
+        "error": null,
+        "latency_ms": 23382,
+        "cached": true,
+        "agent_reason": "siniestro no determinado"
+      }
+    },
+    {
+      "id": "e029",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0117",
+        "predicted": "2026-HG-0117",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e030",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0016",
+        "predicted": "C0016",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200020",
+        "predicted": "NA-200020",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0121",
+        "predicted": "2026-AU-0121",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e031",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0027",
+        "predicted": "C0027",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200038",
+        "predicted": "NA-200038",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0110",
+        "predicted": "2026-AU-0110",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e032",
+      "category": "aportar_documentacion",
+      "customer_id": {
+        "expected": "C0013",
+        "predicted": "C0013",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200015",
+        "predicted": "NA-200015",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-AU-0107",
+        "predicted": "2026-AU-0107",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e034",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0048",
+        "predicted": "C0048",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100068",
+        "predicted": "NH-100068",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0124",
+        "predicted": "2026-HG-0124",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e036",
+      "category": "estado_siniestro",
+      "customer_id": {
+        "expected": "C0049",
+        "predicted": "C0049",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100069",
+        "predicted": "NH-100069",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0105",
+        "predicted": "2026-HG-0105",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e037",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0028",
+        "predicted": "C0028",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100039",
+        "predicted": "NH-100039",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e039",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0001",
+        "predicted": "C0001",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100001",
+        "predicted": "NH-100001",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Identificado por nombre de remitente (Feliciano Valverde Vigil), póliza de hogar única NH-100001 y sin siniestro existente relacionado.",
+      "stats": {
+        "llm_calls": 5,
+        "tool_calls": 5,
+        "input_tokens": 5950,
+        "output_tokens": 194,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"f.valverde.vigil@example.org\"})",
+          "buscar_clientes_por_nombre({\"nombre\": \"Feliciano Valverde\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0001\"})",
+          "listar_siniestros_cliente({\"customer_id\": \"C0001\"})",
+          "registrar_identificacion({\"customer_id\": \"C0001\", \"line\": \"hogar\", \"claim_number\": null, \"notes\": \"Identificado por nombre de remitente (Feliciano Valverde Vigil), póliza de hogar única NH-100001 y sin siniestro existente relacionado.\", \"policy_number\": \"NH-100001\"})"
+        ],
+        "error": null,
+        "latency_ms": 35144,
+        "cached": true,
+        "agent_reason": "remitente no registrado"
+      }
+    },
+    {
+      "id": "e040",
+      "category": "gestion_poliza",
+      "customer_id": {
+        "expected": "C0022",
+        "predicted": "C0022",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100029",
+        "predicted": "NH-100029",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e041",
+      "category": "otros",
+      "customer_id": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e043",
+      "category": "otros",
+      "customer_id": {
+        "expected": "C0047",
+        "predicted": "C0047",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e044",
+      "category": "nuevo_siniestro",
+      "customer_id": {
+        "expected": "C0036",
+        "predicted": "C0036",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NA-200052",
+        "predicted": "NA-200052",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    },
+    {
+      "id": "e045",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0002",
+        "predicted": "C0002",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100002",
+        "predicted": "NH-100002",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": null,
+        "predicted": null,
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "Cliente identificado por email (pujadastatiana@example.com) y póliza de hogar NH-100002 obtenida de su lista. Es una reclamación sobre una anulación.",
+      "stats": {
+        "llm_calls": 3,
+        "tool_calls": 3,
+        "input_tokens": 3325,
+        "output_tokens": 154,
+        "trajectory": [
+          "buscar_cliente_por_email({\"email\": \"pujadastatiana@example.com\"})",
+          "listar_polizas_cliente({\"customer_id\": \"C0002\"})",
+          "registrar_identificacion({\"claim_number\": null, \"policy_number\": \"NH-100002\", \"notes\": \"Cliente identificado por email (pujadastatiana@example.com) y póliza de hogar NH-100002 obtenida de su lista. Es una reclamación sobre una anulación.\", \"line\": \"hogar\", \"customer_id\": \"C0002\"})"
+        ],
+        "error": null,
+        "latency_ms": 65834,
+        "cached": true,
+        "agent_reason": "siniestro no determinado"
+      }
+    },
+    {
+      "id": "e046",
+      "category": "reclamacion",
+      "customer_id": {
+        "expected": "C0004",
+        "predicted": "C0004",
+        "ok": true
+      },
+      "policy_number": {
+        "expected": "NH-100004",
+        "predicted": "NH-100004",
+        "ok": true
+      },
+      "claim_number": {
+        "expected": "2026-HG-0120",
+        "predicted": "2026-HG-0120",
+        "ok": true
+      },
+      "identity_flag": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "all_ok": true,
+      "notes": "reglas",
+      "stats": {}
+    }
+  ]
+}

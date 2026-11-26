@@ -7,6 +7,7 @@ el origen no obliga a tocar el agente.
 """
 
 import json
+import unicodedata
 from pathlib import Path
 from typing import Protocol
 
@@ -19,9 +20,15 @@ def _normalize_plate(plate: str) -> str:
     return plate.replace(" ", "").replace("-", "").upper()
 
 
+def _name_tokens(text: str) -> set[str]:
+    plain = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if unicodedata.category(c) != "Mn")
+    return {t for t in plain.replace("-", " ").split() if len(t) > 2}
+
+
 class InsuranceRepository(Protocol):
     def get_customer(self, customer_id: str) -> Customer | None: ...
     def find_customer_by_email(self, email: str) -> Customer | None: ...
+    def search_customers_by_name(self, name: str) -> list[Customer]: ...
     def get_policy(self, policy_number: str) -> Policy | None: ...
     def policies_for_customer(self, customer_id: str) -> list[Policy]: ...
     def find_policy_by_plate(self, plate: str) -> Policy | None: ...
@@ -47,6 +54,14 @@ class JsonRepository:
     def find_customer_by_email(self, email: str) -> Customer | None:
         email = email.strip().lower()
         return next((c for c in self.customers.values() if c.email.lower() == email), None)
+
+    def search_customers_by_name(self, name: str) -> list[Customer]:
+        """Clientes cuyo nombre contiene al menos dos de las palabras buscadas (sin tildes)."""
+        wanted = _name_tokens(name)
+        if not wanted:
+            return []
+        needed = min(2, len(wanted))
+        return [c for c in self.customers.values() if len(wanted & _name_tokens(c.full_name)) >= needed]
 
     def get_policy(self, policy_number: str) -> Policy | None:
         return self.policies.get(policy_number.strip().upper())
