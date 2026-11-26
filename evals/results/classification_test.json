@@ -1,0 +1,261 @@
+{
+  "prompt_version": "08bfc09192",
+  "models": "gemini-flash-lite-latest,gemini-flash-latest",
+  "report": {
+    "n": 15,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "nuevo_siniestro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "aportar_documentacion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "estado_siniestro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "consulta_cobertura": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 3
+      },
+      "reclamacion": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "gestion_poliza": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      },
+      "otros": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1
+      }
+    },
+    "confusion": {},
+    "line_accuracy": 0.9230769230769231,
+    "errors": 0,
+    "latency": {
+      "p50_ms": 6532,
+      "p95_ms": 6532
+    },
+    "tokens": {
+      "input_tokens": 8037,
+      "output_tokens": 849
+    }
+  },
+  "rows": [
+    {
+      "id": "e003",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente comunica un robo reciente en su vivienda y aporta la denuncia, lo cual corresponde a un nuevo siniestro de hogar.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 544,
+      "output_tokens": 55
+    },
+    {
+      "id": "e005",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "La cliente comunica un robo reciente en su vivienda adjuntando la denuncia, por lo que es un nuevo siniestro de hogar.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 554,
+      "output_tokens": 56
+    },
+    {
+      "id": "e006",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente comunica por primera vez un daño ocurrido por una fuga de agua, lo que corresponde a un nuevo siniestro a pesar de que el incidente haya ocurrido días atrás.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 557,
+      "output_tokens": 64
+    },
+    {
+      "id": "e008",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente comunica un daño nuevo por un vendaval en su vivienda, adjuntando fotos, lo que corresponde a un nuevo siniestro de hogar.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 564,
+      "output_tokens": 60
+    },
+    {
+      "id": "e011",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "auto",
+      "predicted_line": "auto",
+      "rationale": "El cliente comunica el robo de su vehículo por primera vez y adjunta la denuncia, lo cual corresponde a un nuevo siniestro.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 547,
+      "output_tokens": 55
+    },
+    {
+      "id": "e012",
+      "expected": "nuevo_siniestro",
+      "predicted": "nuevo_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente comunica por primera vez un daño nuevo en electrodomésticos por una subida de tensión, adjuntando el informe técnico.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 552,
+      "output_tokens": 58
+    },
+    {
+      "id": "e017",
+      "expected": "consulta_cobertura",
+      "predicted": "consulta_cobertura",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente plantea una situación hipotética sobre un daño por subida de luz sin reportar un siniestro real, por lo que es una consulta de cobertura.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 511,
+      "output_tokens": 63
+    },
+    {
+      "id": "e019",
+      "expected": "consulta_cobertura",
+      "predicted": "consulta_cobertura",
+      "ok": true,
+      "expected_line": "auto",
+      "predicted_line": "auto",
+      "rationale": "La clienta plantea una situación hipotética sobre un golpe sin que haya ocurrido un siniestro real, lo que corresponde a una consulta de cobertura.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 521,
+      "output_tokens": 59
+    },
+    {
+      "id": "e021",
+      "expected": "consulta_cobertura",
+      "predicted": "consulta_cobertura",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente pregunta de forma hipotética o sobre una situación continuada si su seguro de hogar cubre la humedad por condensación.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 534,
+      "output_tokens": 56
+    },
+    {
+      "id": "e026",
+      "expected": "estado_siniestro",
+      "predicted": "estado_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente pregunta por el estado de un siniestro de fuga de agua que ya había comunicado anteriormente.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 511,
+      "output_tokens": 50
+    },
+    {
+      "id": "e027",
+      "expected": "estado_siniestro",
+      "predicted": "estado_siniestro",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": null,
+      "rationale": "El cliente pregunta sobre el pago de un siniestro ya aprobado, por lo que corresponde a la categoría de estado de siniestro.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 513,
+      "output_tokens": 53
+    },
+    {
+      "id": "e033",
+      "expected": "aportar_documentacion",
+      "predicted": "aportar_documentacion",
+      "ok": true,
+      "expected_line": "hogar",
+      "predicted_line": "hogar",
+      "rationale": "El cliente adjunta una factura para añadirla a su expediente de un siniestro ya existente.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 522,
+      "output_tokens": 50
+    },
+    {
+      "id": "e035",
+      "expected": "reclamacion",
+      "predicted": "reclamacion",
+      "ok": true,
+      "expected_line": "auto",
+      "predicted_line": "auto",
+      "rationale": "El cliente expresa su descontento y queja por la demora del perito, exigiendo una solución, por lo que corresponde a una reclamación.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 526,
+      "output_tokens": 59
+    },
+    {
+      "id": "e038",
+      "expected": "gestion_poliza",
+      "predicted": "gestion_poliza",
+      "ok": true,
+      "expected_line": null,
+      "predicted_line": null,
+      "rationale": "El cliente solicita un cambio en el número de cuenta bancaria para la domiciliación de los recibos de su póliza.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 543,
+      "output_tokens": 52
+    },
+    {
+      "id": "e042",
+      "expected": "otros",
+      "predicted": "otros",
+      "ok": true,
+      "expected_line": null,
+      "predicted_line": null,
+      "rationale": "El remitente envía su currículum para una oferta de empleo, por lo que es un correo de tipo spam o currículum sin relación con un seguro de cliente.",
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "input_tokens": 538,
+      "output_tokens": 59
+    }
+  ]
+}

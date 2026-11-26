@@ -1,0 +1,28 @@
+"""Configuración leída de variables de entorno o del fichero .env (nunca del código)."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore")
+
+    gemini_api_key: str | None = None
+    # Cadena de modelos: si el primero falla (cuota, saturación), se usa el siguiente.
+    # Alias "-latest": no se rompen cuando Google retira una versión concreta.
+    llm_models: str = "gemini-flash-lite-latest,gemini-flash-latest"
+    llm_temperature: float = 0.0
+    llm_timeout_s: float = 60.0
+
+    @property
+    def model_chain(self) -> list[str]:
+        return [m.strip() for m in self.llm_models.split(",") if m.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
