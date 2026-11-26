@@ -1,0 +1,258 @@
+{
+  "summary": {
+    "n": 14,
+    "retrieval_hit_at_k": 1.0,
+    "coverage_accuracy": 0.9285714285714286,
+    "covered_accuracy": 1.0,
+    "invalid_citations": 0
+  },
+  "rows": [
+    {
+      "id": "e001",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "danos_agua",
+        "predicted": "danos_agua",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 4.1 y 4.2, se cubren los daños por escapes de agua accidentales y la reparación de la conducción hasta 600 €. De acuerdo con el art. 12.3, se deben aportar fotografías de los daños y la factura de la reparación.",
+      "reasons": []
+    },
+    {
+      "id": "e002",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "rc_obligatoria",
+        "predicted": "rc_obligatoria",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 3.1, la cobertura de responsabilidad civil obligatoria cubre los daños materiales causados a terceros con motivo de la circulación. De acuerdo con el art. 11.2, se requiere aportar el parte amistoso firmado por ambos conductores.",
+      "reasons": []
+    },
+    {
+      "id": "e004",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "rotura_cristales",
+        "predicted": "rotura_cristales",
+        "ok": true
+      },
+      "covered": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 7.1, se cubre la rotura accidental de cristales y mamparas de la vivienda incluidos los gastos de colocación. El cliente aporta la fotografía del cristal roto por el viento, cumpliendo con los requisitos de la cobertura.",
+      "reasons": [
+        "Póliza vencida o fuera de vigencia el 2026-11-20"
+      ]
+    },
+    {
+      "id": "e007",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "incendio",
+        "predicted": "incendio",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 3.1, los daños materiales al continente y contenido causados por incendio están cubiertos. Al superar los daños los 3.000 €, el caso deberá ser valorado por un perito designado por la compañía antes de su aceptación conforme al art. 13.1.",
+      "reasons": []
+    },
+    {
+      "id": "e009",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "lunas",
+        "predicted": "lunas",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 7.1, la cobertura de lunas cubre la reparación o sustitución del parabrisas por rotura accidental sin franquicia. Conforme al art. 11.2, se debe solicitar fotografía de la luna dañada.",
+      "reasons": []
+    },
+    {
+      "id": "e010",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "danos_propios",
+        "predicted": "danos_propios",
+        "ok": true
+      },
+      "covered": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 10.1, los daños por salida de vía están cubiertos por daños propios, pero según el art. 11.1 se debe comunicar en 7 días y el art. 11.2 exige fotografias y presupuesto del taller.",
+      "reasons": [
+        "La modalidad terceros no incluye danos_propios"
+      ]
+    },
+    {
+      "id": "e013",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "fenomenos_atmosfericos",
+        "predicted": "fenomenos_atmosfericos",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 6.1, se cubren los daños por viento y lluvia, y según el art. 12.3 se deben aportar fotografías y datos meteorológicos. El plazo máximo de comunicación es de siete días según el art. 12.1.",
+      "reasons": []
+    },
+    {
+      "id": "e014",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "responsabilidad_civil_hogar",
+        "predicted": "responsabilidad_civil_hogar",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 5.1 y 5.2, se garantizan las indemnizaciones de las que el asegurado sea civilmente responsable por daños causados a terceros, incluidos los daños por agua a viviendas vecinas. Para la tramitación, el art. 12.3 exige aportar los datos del perjudicado y la descripción de los daños causados. Además, se aplica la franquicia de 150 € establecida en el art. 1.4.",
+      "reasons": []
+    },
+    {
+      "id": "e015",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "danos_agua",
+        "predicted": "danos_agua",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 4.1 y 4.2, se cubren los daños materiales por escape de agua, pero al tratarse de la modalidad Básico no se incluye la reparación de la conducción. Conforme al art. 13.1, los daños superiores a 3.000 € requieren peritación, y se deben aportar las fotografías y facturas indicadas en el art. 12.3.",
+      "reasons": []
+    },
+    {
+      "id": "e016",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "robo_hogar",
+        "predicted": "robo_hogar",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 8.2 de las condiciones, las bicicletas situadas en trasteros quedan cubiertas por la garantía de robo en la vivienda siempre que el anexo esté cerrado con llave y exista forzamiento, aplicándose un límite de 1.500 €. Además, el art. 8.4 exige presentar denuncia ante la policía.",
+      "reasons": []
+    },
+    {
+      "id": "e018",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "lunas",
+        "predicted": "lunas",
+        "ok": true
+      },
+      "covered": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 7.1, la rotura del parabrisas está cubierta sin franquicia. Para tramitarlo, el art. 11.2 indica que se debe aportar fotografía de la luna dañada.",
+      "reasons": [
+        "La modalidad terceros no incluye lunas"
+      ]
+    },
+    {
+      "id": "e020",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "robo_fuera_vivienda",
+        "predicted": "robo_fuera_vivienda",
+        "ok": true
+      },
+      "covered": {
+        "expected": false,
+        "predicted": false,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 11.1, el robo fuera de la vivienda está cubierto exclusivamente para la modalidad Premium, por lo que este caso no estaría cubierto para la modalidad del cliente. Además, según el art. 2 y el art. 11.1, la cobertura de robo fuera de la vivienda aplica únicamente bajo esa modalidad superior y requiere que sea con violencia o intimidación.",
+      "reasons": [
+        "La modalidad completo no incluye robo_fuera_vivienda",
+        "Exclusión o condición de las cláusulas (según el análisis)"
+      ]
+    },
+    {
+      "id": "e022",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "asistencia_hogar",
+        "predicted": "asistencia_hogar",
+        "ok": true
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 10.1, el servicio de fontanería de urgencia las 24 horas está cubierto para la modalidad Premium, incluyendo el desplazamiento y las tres primeras horas de mano de obra gratuitos.",
+      "reasons": []
+    },
+    {
+      "id": "e044",
+      "retrieval_hit": true,
+      "coverage": {
+        "expected": "defensa_juridica",
+        "predicted": "danos_propios",
+        "ok": false
+      },
+      "covered": {
+        "expected": true,
+        "predicted": true,
+        "ok": true
+      },
+      "invalid_citations": [],
+      "explanation": "Según el art. 10.1, los daños por colisión están cubiertos por daños propios aplicando la franquicia. De acuerdo con el art. 11.2, se deben aportar fotografías, el presupuesto del taller y el parte amistoso.",
+      "reasons": []
+    }
+  ]
+}

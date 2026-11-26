@@ -2,7 +2,7 @@
 
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fase 2 de 8 completada.
+**Estado:** en construcción · fase 3 de 8 completada.
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -13,8 +13,8 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 0 | Documento de diseño | ✅ |
 | 1 | Datos sintéticos, dataset etiquetado y clasificación de emails con salida estructurada | ✅ |
 | 2 | Identificación de cliente, póliza y siniestro (reglas + agente con herramientas) | ✅ |
-| 3 | RAG sobre las condiciones generales | ⏳ |
-| 4 | Grafo LangGraph con reglas de negocio y aprobación humana | |
+| 3 | RAG sobre las condiciones generales con citas y reglas de cobertura en código | ✅ |
+| 4 | Grafo LangGraph con reglas de negocio y aprobación humana | ⏳ |
 | 5 | Lectura de adjuntos (PDF e imágenes) | |
 | 6 | API, cola, worker y panel del gestor | |
 | 7 | Evaluación completa y observabilidad | |
@@ -43,6 +43,19 @@ Antes de usar un agente se midió una alternativa sin LLM. Resultado en desarrol
 
 Se usa el híbrido. Las herramientas aplican minimización de datos (nunca devuelven DNI, IBAN, teléfono ni dirección) y la verificación de identidad la decide siempre el código, no el LLM.
 
+### Cobertura: RAG sobre las condiciones generales
+
+Las condiciones se trocean **por artículo** (27 trozos con metadatos de ramo, cobertura y modalidades), se indexan con los embeddings de Gemini (768 dimensiones) y se buscan **filtrando primero por el ramo** de la póliza. El LLM interpreta exclusiones, límites y documentación citando el artículo; el código decide lo que se puede decidir con datos: si la cobertura está en su modalidad, si la póliza estaba vigente y el periodo de carencia.
+
+| Métrica (desarrollo, 14 siniestros y consultas) | k = 4 | **k = 6** |
+|---|---|---|
+| Artículo correcto entre los recuperados | 85,7 % | **100 %** |
+| Cobertura correcta | 85,7 % | **92,9 %** |
+| Cubierto / no cubierto correcto | 100 % | **100 %** |
+| Citas a artículos no recuperados | 0 | **0** |
+
+Limitación conocida: en una colisión en la que el cliente no es culpable, el modelo propone "daños propios" en lugar de reclamar al responsable (convenio CIDE). Se resolverá en la fase 4 extrayendo primero los hechos (otro vehículo implicado, culpa) como datos estructurados y decidiendo la vía en código.
+
 ## Ejecutar
 
 ```bash
@@ -50,6 +63,7 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 python scripts/generate_data.py          # datos sintéticos (deterministas)
+python scripts/build_index.py            # índice de las condiciones (embeddings, capa gratuita)
 pytest                                   # tests, sin red ni LLM
 python evals/eval_classification.py --split dev   # necesita GEMINI_API_KEY en .env
 ```
