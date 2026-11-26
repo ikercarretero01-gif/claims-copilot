@@ -56,7 +56,7 @@ def test_new_claim_does_not_attach_old_claim(repo):
 
 def test_tools_minimize_data_and_protect_foreign_claims(repo):
     tools = {t.name: t for t in make_tools(repo, sender_customer_id="C0001")}
-    customer = tools["buscar_cliente_por_email"].invoke({"email": "godoyteresa@example.com"})
+    customer = tools["buscar_remitente"].invoke({})
     assert set(customer) == {"customer_id", "nombre"}  # sin DNI, IBAN, teléfono ni dirección
     policy = tools["consultar_poliza"].invoke({"policy_number": "NH-100001"})
     assert "insured_address" not in json.dumps(policy) and "iban" not in json.dumps(policy).lower()

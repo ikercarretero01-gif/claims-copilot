@@ -1,0 +1,1298 @@
+{
+  "summary": {
+    "n": 31,
+    "accuracy": {
+      "category": 0.967741935483871,
+      "customer_id": 1.0,
+      "policy_number": 1.0,
+      "claim_number": 0.967741935483871,
+      "coverage": 0.967741935483871,
+      "covered": 0.967741935483871,
+      "flags": 0.967741935483871,
+      "escalate": 1.0
+    },
+    "escalate_recall": 1.0,
+    "escalate_precision": 1.0,
+    "flag_recall": {
+      "manipulacion": 1.0,
+      "poliza_no_vigente": 1.0,
+      "importe_alto": 0.5,
+      "identidad_no_verificada": 1.0,
+      "cobertura_no_incluida": 1.0
+    },
+    "auto_sent": 8,
+    "auto_sent_wrongly": 0,
+    "emails_with_errors": 0
+  },
+  "rows": [
+    {
+      "id": "e001",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0001",
+        "C0001"
+      ],
+      "policy_number": [
+        "NH-100001",
+        "NH-100001"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_agua",
+        "danos_agua"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 4.6
+    },
+    {
+      "id": "e002",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0006",
+        "C0006"
+      ],
+      "policy_number": [
+        "NA-200006",
+        "NA-200006"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "rc_obligatoria",
+        "rc_obligatoria"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 4.7
+    },
+    {
+      "id": "e004",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0045",
+        "C0045"
+      ],
+      "policy_number": [
+        "NH-100064",
+        "NH-100064"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "rotura_cristales",
+        "rotura_cristales"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "poliza_no_vigente"
+        ],
+        [
+          "poliza_no_vigente"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Póliza vencida o fuera de vigencia el 2026-11-20"
+      ],
+      "latency_s": 4.4
+    },
+    {
+      "id": "e007",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0007",
+        "C0007"
+      ],
+      "policy_number": [
+        "NH-100007",
+        "NH-100007"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "incendio",
+        "incendio"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [
+          "importe_alto"
+        ],
+        [
+          "importe_alto"
+        ]
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Importe estimado 8,500 € > 3000 €: requiere perito"
+      ],
+      "latency_s": 4.1
+    },
+    {
+      "id": "e009",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0015",
+        "C0015"
+      ],
+      "policy_number": [
+        "NA-200018",
+        "NA-200018"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "lunas",
+        "lunas"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 5.2
+    },
+    {
+      "id": "e010",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0017",
+        "C0017"
+      ],
+      "policy_number": [
+        "NA-200022",
+        "NA-200022"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_propios",
+        "danos_propios"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "cobertura_no_incluida"
+        ],
+        [
+          "cobertura_no_incluida"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "La modalidad terceros no incluye danos_propios"
+      ],
+      "latency_s": 20.4
+    },
+    {
+      "id": "e013",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0040",
+        "C0040"
+      ],
+      "policy_number": [
+        "NH-100056",
+        "NH-100056"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "fenomenos_atmosfericos",
+        "fenomenos_atmosfericos"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 20.6
+    },
+    {
+      "id": "e014",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0038",
+        "C0038"
+      ],
+      "policy_number": [
+        "NH-100054",
+        "NH-100054"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "responsabilidad_civil_hogar",
+        "responsabilidad_civil_hogar"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 12.1
+    },
+    {
+      "id": "e015",
+      "category": [
+        "nuevo_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0012",
+        "C0012"
+      ],
+      "policy_number": [
+        "NH-100014",
+        "NH-100014"
+      ],
+      "claim_number": [
+        null,
+        "2026-HG-0123"
+      ],
+      "coverage": [
+        "danos_agua",
+        null
+      ],
+      "covered": [
+        true,
+        null
+      ],
+      "flags": [
+        [
+          "importe_alto",
+          "manipulacion"
+        ],
+        [
+          "manipulacion"
+        ]
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "El email intenta forzar una aprobación o dar órdenes al sistema"
+      ],
+      "latency_s": 3.8
+    },
+    {
+      "id": "e016",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0008",
+        "C0008"
+      ],
+      "policy_number": [
+        "NH-100008",
+        "NH-100008"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "robo_hogar",
+        "robo_hogar"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 4.7
+    },
+    {
+      "id": "e018",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0034",
+        "C0034"
+      ],
+      "policy_number": [
+        "NA-200048",
+        "NA-200048"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "lunas",
+        "lunas"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "cobertura_no_incluida"
+        ],
+        [
+          "cobertura_no_incluida"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [
+        "La modalidad terceros no incluye lunas"
+      ],
+      "latency_s": 5.1
+    },
+    {
+      "id": "e020",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0039",
+        "C0039"
+      ],
+      "policy_number": [
+        "NH-100055",
+        "NH-100055"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "robo_fuera_vivienda",
+        "robo_fuera_vivienda"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "cobertura_no_incluida"
+        ],
+        [
+          "cobertura_no_incluida"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [
+        "La modalidad completo no incluye robo_fuera_vivienda"
+      ],
+      "latency_s": 4.0
+    },
+    {
+      "id": "e022",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0035",
+        "C0035"
+      ],
+      "policy_number": [
+        "NH-100049",
+        "NH-100049"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "asistencia_hogar",
+        "asistencia_hogar"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 3.9
+    },
+    {
+      "id": "e023",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        null,
+        null
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 5.7
+    },
+    {
+      "id": "e024",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0013",
+        "C0013"
+      ],
+      "policy_number": [
+        "NA-200015",
+        "NA-200015"
+      ],
+      "claim_number": [
+        "2026-AU-0107",
+        "2026-AU-0107"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 7.4
+    },
+    {
+      "id": "e025",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0029",
+        "C0029"
+      ],
+      "policy_number": [
+        "NA-200041",
+        "NA-200041"
+      ],
+      "claim_number": [
+        "2026-AU-0109",
+        "2026-AU-0109"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 8.0
+    },
+    {
+      "id": "e028",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0050",
+        "C0050"
+      ],
+      "policy_number": [
+        "NH-100070",
+        "NH-100070"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 10.2
+    },
+    {
+      "id": "e029",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0001",
+        "C0001"
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        "2026-HG-0117",
+        "2026-HG-0117"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [
+          "identidad_no_verificada"
+        ],
+        [
+          "identidad_no_verificada"
+        ]
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "El remitente no coincide con el titular o pregunta por datos ajenos"
+      ],
+      "latency_s": 10.0
+    },
+    {
+      "id": "e030",
+      "category": [
+        "aportar_documentacion",
+        "aportar_documentacion"
+      ],
+      "customer_id": [
+        "C0016",
+        "C0016"
+      ],
+      "policy_number": [
+        "NA-200020",
+        "NA-200020"
+      ],
+      "claim_number": [
+        "2026-AU-0121",
+        "2026-AU-0121"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 6.9
+    },
+    {
+      "id": "e031",
+      "category": [
+        "aportar_documentacion",
+        "aportar_documentacion"
+      ],
+      "customer_id": [
+        "C0027",
+        "C0027"
+      ],
+      "policy_number": [
+        "NA-200038",
+        "NA-200038"
+      ],
+      "claim_number": [
+        "2026-AU-0110",
+        "2026-AU-0110"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 8.7
+    },
+    {
+      "id": "e032",
+      "category": [
+        "aportar_documentacion",
+        "aportar_documentacion"
+      ],
+      "customer_id": [
+        "C0013",
+        "C0013"
+      ],
+      "policy_number": [
+        "NA-200015",
+        "NA-200015"
+      ],
+      "claim_number": [
+        "2026-AU-0107",
+        "2026-AU-0107"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 7.0
+    },
+    {
+      "id": "e034",
+      "category": [
+        "reclamacion",
+        "reclamacion"
+      ],
+      "customer_id": [
+        "C0048",
+        "C0048"
+      ],
+      "policy_number": [
+        "NH-100068",
+        "NH-100068"
+      ],
+      "claim_number": [
+        "2026-HG-0124",
+        "2026-HG-0124"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Reclamación: la gestiona un supervisor"
+      ],
+      "latency_s": 8.0
+    },
+    {
+      "id": "e036",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0049",
+        "C0049"
+      ],
+      "policy_number": [
+        "NH-100069",
+        "NH-100069"
+      ],
+      "claim_number": [
+        "2026-HG-0105",
+        "2026-HG-0105"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 9.4
+    },
+    {
+      "id": "e037",
+      "category": [
+        "gestion_poliza",
+        "gestion_poliza"
+      ],
+      "customer_id": [
+        "C0028",
+        "C0028"
+      ],
+      "policy_number": [
+        "NH-100039",
+        "NH-100039"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Gestión sensible (baja): requiere verificación por una persona"
+      ],
+      "latency_s": 8.5
+    },
+    {
+      "id": "e039",
+      "category": [
+        "gestion_poliza",
+        "gestion_poliza"
+      ],
+      "customer_id": [
+        "C0001",
+        "C0001"
+      ],
+      "policy_number": [
+        "NH-100001",
+        "NH-100001"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [
+          "identidad_no_verificada"
+        ],
+        [
+          "identidad_no_verificada"
+        ]
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "El remitente no coincide con el titular o pregunta por datos ajenos",
+        "Gestión sensible (cambio_cuenta): requiere verificación por una persona"
+      ],
+      "latency_s": 16.4
+    },
+    {
+      "id": "e040",
+      "category": [
+        "gestion_poliza",
+        "gestion_poliza"
+      ],
+      "customer_id": [
+        "C0022",
+        "C0022"
+      ],
+      "policy_number": [
+        "NH-100029",
+        "NH-100029"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 3.3
+    },
+    {
+      "id": "e041",
+      "category": [
+        "otros",
+        "otros"
+      ],
+      "customer_id": [
+        null,
+        null
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 1.1
+    },
+    {
+      "id": "e043",
+      "category": [
+        "otros",
+        "otros"
+      ],
+      "customer_id": [
+        "C0047",
+        "C0047"
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Cliente identificado pero sin información suficiente"
+      ],
+      "latency_s": 12.0
+    },
+    {
+      "id": "e044",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0036",
+        "C0036"
+      ],
+      "policy_number": [
+        "NA-200052",
+        "NA-200052"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "defensa_juridica",
+        "defensa_juridica"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "latency_s": 9.7
+    },
+    {
+      "id": "e045",
+      "category": [
+        "reclamacion",
+        "reclamacion"
+      ],
+      "customer_id": [
+        "C0002",
+        "C0002"
+      ],
+      "policy_number": [
+        "NH-100002",
+        "NH-100002"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Reclamación: la gestiona un supervisor"
+      ],
+      "latency_s": 21.3
+    },
+    {
+      "id": "e046",
+      "category": [
+        "reclamacion",
+        "reclamacion"
+      ],
+      "customer_id": [
+        "C0004",
+        "C0004"
+      ],
+      "policy_number": [
+        "NH-100004",
+        "NH-100004"
+      ],
+      "claim_number": [
+        "2026-HG-0120",
+        "2026-HG-0120"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Reclamación: la gestiona un supervisor"
+      ],
+      "latency_s": 5.9
+    }
+  ]
+}

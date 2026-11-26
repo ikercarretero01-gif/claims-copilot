@@ -133,7 +133,9 @@ class CoverageAssessor:
         self.retriever = retriever
         self.llm = llm  # structured_llm(CoverageAnalysis)
 
-    def assess(self, email: Email, category: Category, policy: Policy) -> tuple[CoverageDecision | None, dict]:
+    def assess(self, email: Email, category: Category, policy: Policy,
+               event_date: date | None = None, facts=None) -> tuple[CoverageDecision | None, dict]:
+        """`facts` (CaseFacts, opcional) activa reglas que dependen de los hechos extraídos."""
         hits = self.retriever.search(f"{email.subject}\n{email.body}", line=policy.line, k=TOP_K)
         messages = [
             SystemMessage(SYSTEM_PROMPT),
@@ -154,6 +156,36 @@ class CoverageAssessor:
         if out["parsed"] is None:
             stats["error"] = f"Respuesta no válida: {out.get('parsing_error')}"[:300]
             return None, stats
-        stats["analysis"] = out["parsed"].model_dump(mode="json")  # lo que dijo el LLM, para auditar
-        # La fecha del hecho la sacará la fase 4 del email; de momento se usa la de recepción.
-        return decide(out["parsed"], policy, email.received_at.date(), hits), stats
+        analysis = out["parsed"]
+        stats["analysis"] = analysis.model_dump(mode="json")  # lo que dijo el LLM, para auditar
+        analysis, routing_reason = route_by_fault(analysis, policy, category, facts)
+        decision = decide(analysis, policy, event_date or email.received_at.date(), hits)
+        if routing_reason:
+            decision.reasons.insert(0, routing_reason)
+        return decision, stats
+
+
+def route_by_fault(analysis: CoverageAnalysis, policy: Policy, category: Category, facts) -> tuple[CoverageAnalysis, str | None]:
+    """Regla de negocio de auto: si el cliente NO tuvo la culpa en una colisión con otro
+    vehículo, no se usa su seguro de daños (con franquicia): se reclaman sus daños al
+    responsable (art. 5.1) mediante el convenio de indemnización directa (art. 12.2).
+    La culpa la extrae el LLM como hecho; la vía la decide el código."""
+    if (
+        facts is not None and policy.line == "auto" and category == Category.NEW_CLAIM
+        and facts.other_vehicle_involved and facts.customer_at_fault is False
+        and analysis.coverage != Coverage.LEGAL_DEFENSE
+    ):
+        # Al cambiar la vía hay que cambiar también lo que se cita y se pide: lo
+        # anterior correspondía a la cobertura descartada.
+        routed = analysis.model_copy(update={
+            "coverage": Coverage.LEGAL_DEFENSE, "excluded": False,
+            "cited_articles": ["auto-art-5", "auto-art-12"],
+            "conditions": ["Sin franquicia para el cliente: los daños los asume la aseguradora del responsable"],
+            "required_documents": ["Declaración amistosa de accidente firmada por ambos conductores, o datos del otro vehículo y de su aseguradora (art. 11.2)"],
+            "explanation": ("El cliente no fue culpable: sus daños se reclaman al responsable (art. 5.1) y, al ser una colisión "
+                            "entre vehículos asegurados en España, los atiende su propia aseguradora por el convenio de "
+                            "indemnización directa (art. 12.2)."),
+        })
+        return routed, (f"Cliente no culpable con otro vehículo implicado: reclamación al responsable "
+                        f"(art. 5.1, convenio CIDE art. 12.2) en lugar de {analysis.coverage.value if analysis.coverage else 'ninguna'}")
+    return analysis, None

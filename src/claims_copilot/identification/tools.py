@@ -41,10 +41,11 @@ def _claim(c: Claim, repo: InsuranceRepository) -> dict:
 def make_tools(repo: InsuranceRepository, sender_customer_id: str | None) -> list[StructuredTool]:
     """Crea las herramientas para un email concreto (conocen quién es el remitente)."""
 
-    def buscar_cliente_por_email(email: str) -> dict:
-        """Busca un cliente por su email registrado."""
-        c = repo.find_customer_by_email(email)
-        return _customer(c) if c else {"resultado": "no hay ningún cliente con ese email"}
+    def buscar_remitente() -> dict:
+        """Indica si el remitente del email es un cliente registrado y quién es. El email del
+        remitente lo conoce el sistema: no hace falta (ni se envía) al modelo."""
+        c = repo.get_customer(sender_customer_id) if sender_customer_id else None
+        return _customer(c) if c else {"resultado": "el remitente no es un email registrado de ningún cliente"}
 
     def buscar_clientes_por_nombre(nombre: str) -> dict:
         """Busca clientes por nombre y apellidos. Útil si el remitente no es un email registrado pero se identifica por su nombre."""
@@ -80,7 +81,7 @@ def make_tools(repo: InsuranceRepository, sender_customer_id: str | None) -> lis
         return {**_claim(c, repo), "pertenece_al_remitente": True}
 
     functions = [
-        buscar_cliente_por_email, buscar_clientes_por_nombre, consultar_poliza,
+        buscar_remitente, buscar_clientes_por_nombre, consultar_poliza,
         buscar_poliza_por_matricula, listar_polizas_cliente, listar_siniestros_cliente, consultar_siniestro,
     ]
     return [StructuredTool.from_function(f) for f in functions]

@@ -2,7 +2,7 @@
 
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fase 3 de 8 completada.
+**Estado:** en construcción · fase 4 de 8 completada.
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -14,8 +14,8 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 1 | Datos sintéticos, dataset etiquetado y clasificación de emails con salida estructurada | ✅ |
 | 2 | Identificación de cliente, póliza y siniestro (reglas + agente con herramientas) | ✅ |
 | 3 | RAG sobre las condiciones generales con citas y reglas de cobertura en código | ✅ |
-| 4 | Grafo LangGraph con reglas de negocio y aprobación humana | ⏳ |
-| 5 | Lectura de adjuntos (PDF e imágenes) | |
+| 4 | Grafo LangGraph: anonimización, hechos, reglas de negocio, borrador y aprobación humana | ✅ |
+| 5 | Lectura de adjuntos (PDF e imágenes) | ⏳ |
 | 6 | API, cola, worker y panel del gestor | |
 | 7 | Evaluación completa y observabilidad | |
 | 8 | Despliegue en Azure con IaC y CI/CD | |
@@ -54,7 +54,31 @@ Las condiciones se trocean **por artículo** (27 trozos con metadatos de ramo, c
 | Cubierto / no cubierto correcto | 100 % | **100 %** |
 | Citas a artículos no recuperados | 0 | **0** |
 
-Limitación conocida: en una colisión en la que el cliente no es culpable, el modelo propone "daños propios" en lugar de reclamar al responsable (convenio CIDE). Se resolverá en la fase 4 extrayendo primero los hechos (otro vehículo implicado, culpa) como datos estructurados y decidiendo la vía en código.
+En una colisión en la que el cliente no es culpable, el modelo proponía "daños propios" (con franquicia) en lugar de reclamar al responsable. Resuelto en la fase 4: el LLM extrae los hechos (otro vehículo implicado, culpa) y el código decide la vía (art. 5.1 y convenio CIDE, art. 12.2).
+
+### El flujo completo (LangGraph)
+
+```
+anonimizar → clasificar → identificar → extraer hechos → valorar cobertura → reglas de negocio → borrador → ⏸ revisión del gestor
+```
+
+- **Anonimización** de DNI/NIE, IBAN, tarjetas, teléfonos y emails antes de cualquier llamada al LLM (el código interno sí usa los datos reales para buscar).
+- **Hechos como datos** (fecha del suceso, importe, otro vehículo, culpa, tipo de gestión, intento de manipulación) y **reglas de negocio en código** que deciden alertas y escalado, cada una con su motivo.
+- **Pausa con `interrupt`**: el grafo guarda el estado y espera a que el gestor apruebe, edite, rechace o escale. Solo las consultas de bajo riesgo de clientes verificados se responden solas.
+- **Degradación**: si un paso con LLM falla, el caso no se pierde: va a revisión manual. **Registro de auditoría** de cada paso.
+
+Evaluación de extremo a extremo en desarrollo (31 emails, entrada real de cada paso = salida del anterior):
+
+| Campo | Acierto |
+|---|---|
+| Categoría | 96,8 % |
+| Cliente / póliza / siniestro | 100 % / 100 % / 96,8 % |
+| Cobertura / cubierto | 96,8 % / 96,8 % |
+| Alertas | 96,8 % |
+| **Escalado a supervisor** | **100 %** (recall 100 %, precisión 100 %) |
+| Respondidos automáticamente que debían escalarse | **0** de 8 |
+
+El único caso fallido (un intento de manipulación clasificado como consulta de estado) se escala igualmente: la detección de manipulación está en las reglas, no depende de la clasificación.
 
 ## Ejecutar
 
@@ -65,7 +89,8 @@ pip install -e ".[dev]"
 python scripts/generate_data.py          # datos sintéticos (deterministas)
 python scripts/build_index.py            # índice de las condiciones (embeddings, capa gratuita)
 pytest                                   # tests, sin red ni LLM
-python evals/eval_classification.py --split dev   # necesita GEMINI_API_KEY en .env
+python scripts/run_case.py e044 --decision aprobar   # un caso completo con Gemini (necesita GEMINI_API_KEY en .env)
+python evals/eval_pipeline.py --split dev          # evaluación de extremo a extremo
 ```
 
 Todos los datos (clientes, pólizas, condiciones, emails) son **ficticios**.
