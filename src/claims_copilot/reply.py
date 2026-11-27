@@ -19,7 +19,17 @@ from .identification.models import Identification
 from .repository import InsuranceRepository
 from .triage.classifier import render_email
 
-AI_NOTICE = "Esta respuesta se ha preparado con ayuda de un sistema de IA y ha sido revisada por una persona del equipo de Nórtica Seguros."
+# Aviso de transparencia (AI Act, art. 50). Se añade al ENVIAR, no al borrador:
+# el gestor no puede borrarlo sin querer y el texto refleja lo que pasó de verdad.
+AI_NOTICE_REVIEWED = "Esta respuesta se ha preparado con ayuda de un sistema de IA y ha sido revisada por una persona del equipo de Nórtica Seguros."
+AI_NOTICE_AUTOMATIC = ("Esta respuesta se ha generado automáticamente con un sistema de IA. "
+                       "Si necesitas hablar con una persona, responde a este correo y te atenderá un gestor.")
+
+
+def finalize(reply: "DraftReply", reviewed: bool) -> "DraftReply":
+    """Respuesta definitiva: el texto aprobado más el aviso de IA que corresponda."""
+    notice = AI_NOTICE_REVIEWED if reviewed else AI_NOTICE_AUTOMATIC
+    return DraftReply(subject=reply.subject, body=f"{reply.body.rstrip()}\n\n--\n{notice}")
 
 SYSTEM_PROMPT = """Redactas respuestas por email a clientes de Nórtica Seguros, en nombre del equipo de atención al cliente.
 
@@ -78,6 +88,4 @@ class ReplyDrafter:
             return None, {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
         if out["parsed"] is None:
             return None, {"error": f"Respuesta no válida: {out.get('parsing_error')}"[:300]}
-        reply = out["parsed"]
-        reply.body = f"{reply.body.rstrip()}\n\n--\n{AI_NOTICE}"
-        return reply, {}
+        return out["parsed"], {}  # el aviso de IA se añade al enviar (finalize)

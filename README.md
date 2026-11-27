@@ -2,7 +2,7 @@
 
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fases 0-5 completadas.
+**Estado:** en construcción · fases 0-6 completadas.
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -16,8 +16,8 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 3 | RAG sobre las condiciones generales con citas y reglas de cobertura en código | ✅ |
 | 4 | Grafo LangGraph: anonimización, hechos, reglas de negocio, borrador y aprobación humana | ✅ |
 | 5 | Lectura de facturas y presupuestos (Gemini multimodal / Azure Document Intelligence) con validación en código | ✅ (parcial) |
-| 6 | API, cola, worker y panel del gestor | ⏳ |
-| 7 | Evaluación completa y observabilidad | |
+| 6 | API (FastAPI), cola y worker, estado persistente y panel del gestor (Next.js) | ✅ |
+| 7 | Evaluación completa y observabilidad | ⏳ |
 | 8 | Despliegue en Azure con IaC y CI/CD | |
 
 ## Resultados hasta ahora
@@ -100,6 +100,22 @@ Con datos sintéticos limpios ambos motores son prácticamente equivalentes; la 
 
 Los documentos sintéticos son limpios y mecanografiados: el 100 % indica que la tubería funciona, no que vaya a acertar igual con facturas manuscritas o muy deterioradas. Pendiente: fotos de daños (coherencia con lo que cuenta el cliente, nunca para decidir).
 
+### La aplicación: API, cola, worker y panel
+
+```
+email ──► API (FastAPI) ──► cola (SQLite) ──► worker ──► grafo LangGraph ──► ⏸ pendiente de revisión
+                                                                                   │
+panel del gestor (Next.js) ◄── API: bandeja y ficha del caso ◄─────────────────────┘
+        └── aprobar / editar / rechazar / escalar ──► API reanuda el grafo ──► respuesta final + auditoría
+```
+
+- **La API no llama a ningún LLM**: recibe emails, sirve la bandeja y registra decisiones. No carga clientes de Gemini ni el índice: arranca rápido y no puede gastar cuota.
+- **Worker separado con cola persistente**: procesa de uno en uno con pausa entre casos (límite de 15 peticiones/min de la capa gratuita). Toma los casos de forma atómica, reintenta fallos inesperados (máx. 3) y, si se cae, devuelve a la cola los casos que dejó a medias.
+- **Estado del grafo en SQLite** (checkpointer de LangGraph, solo deserializa tipos propios): un caso pausado en la revisión sobrevive a reinicios y lo comparten API y worker. Intercambiable por PostgreSQL al desplegar.
+- **Panel del gestor**: bandeja con los casos de supervisor primero, ficha con email original, cliente y hechos, cobertura con artículos citados, documentos leídos con sus validaciones, borrador editable y registro de auditoría.
+- **Aviso de IA al enviar, no en el borrador**: el gestor no puede borrarlo sin querer y el texto es veraz ("revisada por una persona" solo si lo fue; las respuestas automáticas lo dicen y ofrecen hablar con un gestor).
+- **Seguridad**: un adjunto solo se sirve si figura en el email del caso (sin rutas arbitrarias). Pendiente para el despliegue: autenticación de gestores (Microsoft Entra ID).
+
 ## Ejecutar
 
 ```bash
@@ -113,5 +129,15 @@ pytest                                   # tests, sin red ni LLM
 python scripts/run_case.py e044 --decision aprobar   # un caso completo con Gemini (necesita GEMINI_API_KEY en .env)
 python evals/eval_pipeline.py --split dev          # evaluación de extremo a extremo
 ```
+
+La aplicación, en tres terminales:
+
+```bash
+uvicorn claims_copilot.api:app --port 8000                # API
+python scripts/seed_demo.py && python -m claims_copilot.worker   # cola de demo + worker
+cd web && npm install && npm run build && npm start      # panel en http://localhost:3000
+```
+
+Con poca RAM (8 GB), `npm run build && npm start` es mucho más ligero que `npm run dev`.
 
 Todos los datos (clientes, pólizas, condiciones, emails) son **ficticios**.

@@ -20,6 +20,10 @@ class Settings(BaseSettings):
 
     # Azure AI Document Intelligence (nivel gratuito F0). Si no se configura,
     # los adjuntos se leen con Gemini.
+    # Bandeja de casos y estado del grafo (SQLite local; ruta relativa al proyecto)
+    database_path: str = "var/claims_copilot.db"
+    worker_delay_s: float = 20.0  # pausa entre casos: respeta las 15 peticiones/min de la capa gratuita
+
     azure_docintel_endpoint: str | None = None
     azure_docintel_key: str | None = None
 

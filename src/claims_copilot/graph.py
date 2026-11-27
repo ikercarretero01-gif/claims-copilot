@@ -28,7 +28,7 @@ from .facts import CaseFacts, FactsExtractor
 from .identification.models import Identification
 from .identification.pipeline import identify
 from .privacy import redact
-from .reply import DraftReply, ReplyDrafter, build_context
+from .reply import DraftReply, ReplyDrafter, build_context, finalize
 from .repository import InsuranceRepository
 from .triage.classifier import EmailClassification, EmailClassifier
 
@@ -50,6 +50,7 @@ class CaseState(TypedDict, total=False):
     coverage: CoverageDecision | None
     decision: RulesDecision
     draft: DraftReply | None
+    final_reply: DraftReply | None   # lo que se envía al cliente (con el aviso de IA)
     review: dict
     status: str
     audit: Annotated[list[dict], operator.add]   # se acumula en cada nodo
@@ -68,12 +69,13 @@ class Services:
     attachments_dir: Path = ATTACHMENTS_DIR  # dónde están los ficheros adjuntos de cada email
 
 
-def make_checkpointer():
-    """Checkpointer en memoria que solo acepta deserializar NUESTROS tipos.
+def make_checkpointer(sqlite_path: str | Path | None = None):
+    """Checkpointer que solo acepta deserializar NUESTROS tipos.
 
     Deserializar tipos arbitrarios desde un almacén es un riesgo de seguridad
     (ejecución de código); por eso LangGraph exige declararlos explícitamente.
-    En la fase 6 se sustituirá por un checkpointer en PostgreSQL.
+    Sin ruta: en memoria (tests y scripts). Con ruta: SQLite, para que un caso
+    pausado en la revisión sobreviva a reinicios y lo compartan API y worker.
     """
     from langgraph.checkpoint.memory import InMemorySaver
     from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
@@ -89,7 +91,16 @@ def make_checkpointer():
         ("claims_copilot.business_rules", "RulesDecision"),
         ("claims_copilot.reply", "DraftReply"),
     ]
-    return InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=allowed))
+    serde = JsonPlusSerializer(allowed_msgpack_modules=allowed)
+    if sqlite_path is None:
+        return InMemorySaver(serde=serde)
+    import sqlite3
+
+    from langgraph.checkpoint.sqlite import SqliteSaver
+
+    conn = sqlite3.connect(str(sqlite_path), check_same_thread=False, timeout=30)
+    conn.execute("PRAGMA journal_mode=WAL")  # lectores (API) y escritor (worker) a la vez
+    return SqliteSaver(conn, serde=serde)
 
 
 def _audit(node: str, detail: str) -> list[dict]:
@@ -208,6 +219,7 @@ def build_graph(svc: Services, checkpointer=None):
         d = state.get("decision")
         if d and d.auto_send_allowed and state.get("draft") and not state.get("errors"):
             return {"status": "respondido_automaticamente", "review": {"decision": "automatico"},
+                    "final_reply": finalize(state["draft"], reviewed=False),
                     "audit": _audit("revision", "Consulta de bajo riesgo de cliente verificado: envío automático")}
         # El grafo se detiene aquí. Lo que se pasa a interrupt() es lo que ve el gestor.
         human: dict[str, Any] = interrupt({
@@ -218,7 +230,12 @@ def build_graph(svc: Services, checkpointer=None):
         })
         status = {"aprobar": "aprobado", "editar": "aprobado_con_cambios", "rechazar": "rechazado",
                   "escalar": "escalado"}.get(human.get("decision"), "pendiente")
-        return {"review": human, "status": status,
+        final = None
+        if human.get("decision") == "aprobar" and state.get("draft"):
+            final = finalize(state["draft"], reviewed=True)
+        elif human.get("decision") == "editar" and human.get("draft"):
+            final = finalize(DraftReply(**human["draft"]), reviewed=True)
+        return {"review": human, "status": status, "final_reply": final,
                 "audit": _audit("revision", f"{human.get('reviewer', 'gestor')}: {human.get('decision')}")}
 
     g = StateGraph(CaseState)
