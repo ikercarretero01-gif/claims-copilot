@@ -89,7 +89,14 @@ Medido sobre 7 documentos sintéticos en dos versiones (escaneado y foto de móv
 | Motor | Campos correctos | Valores incorrectos devueltos | Errores deliberados detectados | Falsas alarmas |
 |---|---|---|---|---|
 | Gemini | 100 % (14/14 documentos) | 0 | 2/2 | 0 |
-| Azure Document Intelligence | pendiente (requiere el recurso F0, gratuito) | | | |
+| Azure Document Intelligence (F0, Germany West Central) | 93 % (13/14) | 1 | 2/2 | 0 |
+
+El único fallo de Azure es una tilde perdida en el nombre de un proveedor ("Mediterraneo"); importes, CIF, fechas y números de factura, 100 % en ambos motores. Dos observaciones medidas:
+
+- **La confianza por campo no separó el error**: el campo fallido obtuvo 0,89, dentro del rango de los correctos (0,88-0,94). Por eso las validaciones en código siguen siendo la red de seguridad principal y la confianza solo un indicio adicional.
+- **Latencia**: unos 7 s por documento en Azure F0 frente a unos 3 s en Gemini.
+
+Con datos sintéticos limpios ambos motores son prácticamente equivalentes; la elección en producción la decidirían la residencia de datos y las garantías contractuales (Azure, región UE, sin entrenamiento con los datos), no la precisión.
 
 Los documentos sintéticos son limpios y mecanografiados: el 100 % indica que la tubería funciona, no que vaya a acertar igual con facturas manuscritas o muy deterioradas. Pendiente: fotos de daños (coherencia con lo que cuenta el cliente, nunca para decidir).
 

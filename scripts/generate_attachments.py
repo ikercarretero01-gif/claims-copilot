@@ -88,7 +88,10 @@ def render(d: InvoiceData, address: str) -> Image.Image:
     img = Image.new("RGB", (1240, 1754), "white")  # A4 a 150 ppp
     g = ImageDraw.Draw(img)
     title = "FACTURA" if d.doc_type == "factura" else "PRESUPUESTO"
-    g.text((90, 90), d.supplier_name, font=font(40, True), fill="black")
+    size = 40  # reduce el tamaño si el nombre invadiría el título de la derecha
+    while size > 24 and g.textlength(d.supplier_name, font=font(size, True)) > 720:
+        size -= 2
+    g.text((90, 90), d.supplier_name, font=font(size, True), fill="black")
     g.text((90, 145), f"CIF: {d.supplier_tax_id}", font=font(26), fill="black")
     g.text((90, 180), address, font=font(26), fill="black")
     g.text((860, 90), title, font=font(46, True), fill=(30, 60, 120))
