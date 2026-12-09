@@ -86,7 +86,7 @@ export interface CaseDetail extends CaseRow {
   draft: Draft | null;
   final_reply: Draft | null;
   review: { decision: string; reviewer?: string; comment?: string | null; at?: string } | null;
-  audit: { node: string; at: string; detail: string }[];
+  audit: { node: string; at: string; detail: string; ms?: number }[];
   errors: string[];
   awaiting_review: boolean;
 }

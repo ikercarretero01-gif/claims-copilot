@@ -17,8 +17,13 @@ import sys
 import time
 from pathlib import Path
 
+from statistics import median
+
 from claims_copilot.domain.cases import Flag, LabeledEmail
+from claims_copilot.evaluation import latency_summary
 from claims_copilot.graph import build_graph, default_services, make_checkpointer
+
+NODES = ["anonimizar", "clasificar", "identificar", "hechos", "adjuntos", "cobertura", "reglas", "borrador"]
 
 ROOT = Path(__file__).resolve().parents[1]
 EMAILS = ROOT / "data" / "emails"
@@ -43,6 +48,7 @@ def evaluate(email: LabeledEmail, state: dict) -> dict:
         "auto_sent": state.get("status") == "respondido_automaticamente",
         "errors": state.get("errors", []),
         "reasons": d.reasons if d else [],
+        "step_ms": {a["node"]: a.get("ms") for a in state.get("audit", []) if a.get("ms") is not None},
     }
 
 
@@ -97,6 +103,10 @@ def main() -> int:
         "auto_sent": sum(r["auto_sent"] for r in rows),
         "auto_sent_wrongly": sum(r["auto_sent"] and r["escalate"][0] for r in rows),
         "emails_with_errors": sum(bool(r["errors"]) for r in rows),
+        "latency_s": {k.replace("_ms", ""): v for k, v in
+                      latency_summary([r["latency_s"] for r in rows if r.get("latency_s") is not None]).items()},
+        "step_ms_p50": {node: median(v) for node in NODES
+                        if (v := [r["step_ms"][node] for r in rows if node in r.get("step_ms", {})])},
     }
     print(f"\nExtremo a extremo · {args.split} · {n} emails")
     print("| Campo | Acierto |\n|---|---|")
@@ -107,6 +117,9 @@ def main() -> int:
     print("Recall por alerta:", {k: f"{v:.0%}" for k, v in summary["flag_recall"].items()})
     print(f"Respondidos automáticamente: {summary['auto_sent']} (de ellos, que debían escalarse: {summary['auto_sent_wrongly']})")
     print(f"Emails con errores de API: {summary['emails_with_errors']}")
+    if summary["latency_s"]:
+        print(f"Tiempo por email: mediana {summary['latency_s']['p50']} s · p95 {summary['latency_s']['p95']} s")
+        print("Mediana por paso (ms):", summary["step_ms_p50"])
     print("\nDiferencias:")
     for r in rows:
         diffs = [f"{k}: {r[k][0]} -> {r[k][1]}" for k in ("category", "customer_id", "policy_number", "claim_number",

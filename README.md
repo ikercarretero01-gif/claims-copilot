@@ -1,8 +1,10 @@
 # Copiloto de siniestros · Nórtica Seguros
 
+[![CI](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml)
+
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fases 0-6 completadas.
+**Estado:** en construcción · fases 0-7 completadas (falta el despliegue).
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -17,7 +19,7 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 4 | Grafo LangGraph: anonimización, hechos, reglas de negocio, borrador y aprobación humana | ✅ |
 | 5 | Lectura de facturas y presupuestos (Gemini multimodal / Azure Document Intelligence) con validación en código | ✅ (parcial) |
 | 6 | API (FastAPI), cola y worker, estado persistente y panel del gestor (Next.js) | ✅ |
-| 7 | Evaluación completa y observabilidad | ⏳ |
+| 7 | Evaluación en test, tiempos por paso y CI | ✅ |
 | 8 | Despliegue en Azure con IaC y CI/CD | |
 
 ## Resultados hasta ahora
@@ -79,6 +81,20 @@ Evaluación de extremo a extremo en desarrollo (31 emails, entrada real de cada 
 | Respondidos automáticamente que debían escalarse | **0** de 8 |
 
 El único caso fallido (un intento de manipulación clasificado como consulta de estado) se escala igualmente: la detección de manipulación está en las reglas, no depende de la clasificación.
+
+**Evaluación final en test** (15 emails apartados desde el inicio; solo se habían usado una vez, en la fase 1, para medir la clasificación, y nunca para ajustar nada):
+
+| Campo | Acierto |
+|---|---|
+| Categoría, cliente, póliza, siniestro | 100 % |
+| Cobertura / cubierto | 100 % / 100 % |
+| Alertas | 93,3 % (1 falsa alarma) |
+| **Escalado a supervisor** | **100 %** (recall 100 %, precisión 100 %) |
+| Respondidos automáticamente que debían escalarse | **0** de 5 |
+
+La falsa alarma: Azure Document Intelligence leyó el CIF de una factura correcta con confianza del 77 % (umbral 80 %) y el caso fue a revisión; error en el sentido seguro. El umbral no se ha tocado: ajustarlo mirando el test invalidaría la evaluación. Son 15 emails sintéticos: el resultado demuestra que el sistema generaliza a casos no vistos, no que tenga un 100 % real.
+
+**Tiempos** (Gemini, capa gratuita): mediana 4,2 s por email, p95 11,6 s. Por paso (mediana): clasificación 0,8 s, hechos 0,9 s, cobertura con RAG 1,4 s, borrador 1,0 s; los pasos de código (anonimización, identificación por reglas, reglas de negocio) tardan menos de 1 ms. Cada paso guarda su duración en el registro de auditoría.
 
 ### Adjuntos: facturas y presupuestos
 

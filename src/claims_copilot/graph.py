@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import operator
+import time
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -105,6 +106,18 @@ def make_checkpointer(sqlite_path: str | Path | None = None):
 
 def _audit(node: str, detail: str) -> list[dict]:
     return [{"node": node, "at": datetime.now().isoformat(timespec="seconds"), "detail": detail}]
+
+
+def _timed(fn: Callable[[CaseState], dict]) -> Callable[[CaseState], dict]:
+    """Añade a la entrada de auditoría del nodo cuánto ha tardado (observabilidad básica)."""
+    def wrapper(state: CaseState) -> dict:
+        t0 = time.perf_counter()
+        out = fn(state)
+        ms = round((time.perf_counter() - t0) * 1000)
+        for entry in out.get("audit", []):
+            entry["ms"] = ms
+        return out
+    return wrapper
 
 
 def build_graph(svc: Services, checkpointer=None):
@@ -242,7 +255,7 @@ def build_graph(svc: Services, checkpointer=None):
     for name, fn in [("anonimizar", anonymize), ("clasificar", classify), ("identificar", identify_node),
                      ("hechos", extract_facts), ("adjuntos", read_attachments), ("cobertura", assess_coverage), ("reglas", rules),
                      ("borrador", draft), ("revision", review)]:
-        g.add_node(name, fn)
+        g.add_node(name, _timed(fn))
     g.add_edge(START, "anonimizar")
     g.add_edge("anonimizar", "clasificar")
     g.add_conditional_edges("clasificar", after_classify, ["identificar", "revision"])

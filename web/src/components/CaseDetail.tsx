@@ -368,6 +368,7 @@ export default function CaseDetail({ id, reviewer, onChanged }: { id: string; re
                   {label(NODE, a.node)}
                   <br />
                   {a.at.slice(11)}
+                  {a.ms != null && a.ms >= 50 && <> · {(a.ms / 1000).toFixed(1)} s</>}
                 </span>
                 <span className="break-words text-slate-700">{a.detail}</span>
               </li>

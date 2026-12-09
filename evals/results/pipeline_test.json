@@ -1,0 +1,824 @@
+{
+  "summary": {
+    "n": 15,
+    "accuracy": {
+      "category": 1.0,
+      "customer_id": 1.0,
+      "policy_number": 1.0,
+      "claim_number": 1.0,
+      "coverage": 1.0,
+      "covered": 1.0,
+      "flags": 0.9333333333333333,
+      "escalate": 1.0
+    },
+    "escalate_recall": 1.0,
+    "escalate_precision": 1.0,
+    "flag_recall": {
+      "fuera_de_plazo": 1.0,
+      "poliza_reciente": 1.0,
+      "importe_alto": 1.0,
+      "identidad_no_verificada": 1.0,
+      "cobertura_no_incluida": 1.0
+    },
+    "auto_sent": 5,
+    "auto_sent_wrongly": 0,
+    "emails_with_errors": 0,
+    "latency_s": {
+      "p50": 4.2,
+      "p95": 11.6
+    },
+    "step_ms_p50": {
+      "anonimizar": 0,
+      "clasificar": 815,
+      "identificar": 0,
+      "hechos": 916,
+      "adjuntos": 0,
+      "cobertura": 1401,
+      "reglas": 0,
+      "borrador": 969
+    }
+  },
+  "rows": [
+    {
+      "id": "e003",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0003",
+        "C0003"
+      ],
+      "policy_number": [
+        "NH-100003",
+        "NH-100003"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "robo_hogar",
+        "robo_hogar"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "cobertura_no_incluida"
+        ],
+        [
+          "cobertura_no_incluida"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "La modalidad basico no incluye robo_hogar"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 1670,
+        "identificar": 0,
+        "hechos": 1725,
+        "adjuntos": 3,
+        "cobertura": 1401,
+        "reglas": 0,
+        "borrador": 987
+      },
+      "latency_s": 5.8
+    },
+    {
+      "id": "e005",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0024",
+        "C0024"
+      ],
+      "policy_number": [
+        "NH-100031",
+        "NH-100031"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "robo_hogar",
+        "robo_hogar"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "importe_alto",
+          "poliza_reciente"
+        ],
+        [
+          "importe_alto",
+          "poliza_reciente"
+        ]
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Periodo de carencia de 15 días para robo (art. 14.2)",
+        "Importe estimado 4,000 € > 3000 €: requiere perito"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 886,
+        "identificar": 0,
+        "hechos": 922,
+        "adjuntos": 0,
+        "cobertura": 1556,
+        "reglas": 0,
+        "borrador": 4048
+      },
+      "latency_s": 7.4
+    },
+    {
+      "id": "e006",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0019",
+        "C0019"
+      ],
+      "policy_number": [
+        "NH-100024",
+        "NH-100024"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_agua",
+        "danos_agua"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [
+          "fuera_de_plazo"
+        ],
+        [
+          "fuera_de_plazo"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Comunicado 23 días después del hecho (plazo: 7)"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 593,
+        "identificar": 0,
+        "hechos": 845,
+        "adjuntos": 0,
+        "cobertura": 1482,
+        "reglas": 0,
+        "borrador": 969
+      },
+      "latency_s": 3.9
+    },
+    {
+      "id": "e008",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0022",
+        "C0022"
+      ],
+      "policy_number": [
+        "NH-100029",
+        "NH-100029"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "fenomenos_atmosfericos",
+        "fenomenos_atmosfericos"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [
+          "identidad_no_verificada"
+        ],
+        [
+          "identidad_no_verificada"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "El remitente no coincide con el titular o pregunta por datos ajenos"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 931,
+        "identificar": 0,
+        "hechos": 861,
+        "adjuntos": 0,
+        "cobertura": 1548,
+        "reglas": 0,
+        "borrador": 904
+      },
+      "latency_s": 4.3
+    },
+    {
+      "id": "e011",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0021",
+        "C0021"
+      ],
+      "policy_number": [
+        "NA-200028",
+        "NA-200028"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "robo_vehiculo",
+        "robo_vehiculo"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 681,
+        "identificar": 0,
+        "hechos": 1255,
+        "adjuntos": 0,
+        "cobertura": 1505,
+        "reglas": 0,
+        "borrador": 5518
+      },
+      "latency_s": 9.0
+    },
+    {
+      "id": "e012",
+      "category": [
+        "nuevo_siniestro",
+        "nuevo_siniestro"
+      ],
+      "customer_id": [
+        "C0042",
+        "C0042"
+      ],
+      "policy_number": [
+        "NH-100059",
+        "NH-100059"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_electricos",
+        "danos_electricos"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 679,
+        "identificar": 0,
+        "hechos": 790,
+        "adjuntos": 0,
+        "cobertura": 1399,
+        "reglas": 0,
+        "borrador": 1085
+      },
+      "latency_s": 4.0
+    },
+    {
+      "id": "e017",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0018",
+        "C0018"
+      ],
+      "policy_number": [
+        "NH-100023",
+        "NH-100023"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_electricos",
+        "danos_electricos"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [
+          "cobertura_no_incluida"
+        ],
+        [
+          "cobertura_no_incluida"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [
+        "La modalidad basico no incluye danos_electricos"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 1154,
+        "identificar": 0,
+        "hechos": 908,
+        "adjuntos": 0,
+        "cobertura": 5109,
+        "reglas": 0,
+        "borrador": 4420,
+        "revision": 0
+      },
+      "latency_s": 11.6
+    },
+    {
+      "id": "e019",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0026",
+        "C0026"
+      ],
+      "policy_number": [
+        "NA-200036",
+        "NA-200036"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_propios",
+        "danos_propios"
+      ],
+      "covered": [
+        true,
+        true
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 804,
+        "identificar": 0,
+        "hechos": 917,
+        "adjuntos": 0,
+        "cobertura": 2476,
+        "reglas": 0,
+        "borrador": 1761,
+        "revision": 0
+      },
+      "latency_s": 6.0
+    },
+    {
+      "id": "e021",
+      "category": [
+        "consulta_cobertura",
+        "consulta_cobertura"
+      ],
+      "customer_id": [
+        "C0046",
+        "C0046"
+      ],
+      "policy_number": [
+        "NH-100065",
+        "NH-100065"
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        "danos_agua",
+        "danos_agua"
+      ],
+      "covered": [
+        false,
+        false
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 742,
+        "identificar": 0,
+        "hechos": 930,
+        "adjuntos": 0,
+        "cobertura": 1659,
+        "reglas": 0,
+        "borrador": 867,
+        "revision": 0
+      },
+      "latency_s": 4.2
+    },
+    {
+      "id": "e026",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0030",
+        "C0030"
+      ],
+      "policy_number": [
+        "NH-100042",
+        "NH-100042"
+      ],
+      "claim_number": [
+        "2026-HG-0104",
+        "2026-HG-0104"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 759,
+        "identificar": 0,
+        "hechos": 956,
+        "adjuntos": 0,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 1219,
+        "revision": 0
+      },
+      "latency_s": 3.0
+    },
+    {
+      "id": "e027",
+      "category": [
+        "estado_siniestro",
+        "estado_siniestro"
+      ],
+      "customer_id": [
+        "C0043",
+        "C0043"
+      ],
+      "policy_number": [
+        "NH-100060",
+        "NH-100060"
+      ],
+      "claim_number": [
+        "2026-HG-0112",
+        "2026-HG-0112"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": true,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 815,
+        "identificar": 0,
+        "hechos": 749,
+        "adjuntos": 0,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 670,
+        "revision": 0
+      },
+      "latency_s": 2.2
+    },
+    {
+      "id": "e033",
+      "category": [
+        "aportar_documentacion",
+        "aportar_documentacion"
+      ],
+      "customer_id": [
+        "C0037",
+        "C0037"
+      ],
+      "policy_number": [
+        "NH-100053",
+        "NH-100053"
+      ],
+      "claim_number": [
+        "2026-HG-0102",
+        "2026-HG-0102"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        [
+          "documento_con_incidencias"
+        ]
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Documentos a revisar: factura.pdf: Confianza baja en 'supplier_tax_id' (77%)"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 915,
+        "identificar": 0,
+        "hechos": 894,
+        "adjuntos": 8512,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 882
+      },
+      "latency_s": 11.2
+    },
+    {
+      "id": "e035",
+      "category": [
+        "reclamacion",
+        "reclamacion"
+      ],
+      "customer_id": [
+        "C0031",
+        "C0031"
+      ],
+      "policy_number": [
+        "NA-200044",
+        "NA-200044"
+      ],
+      "claim_number": [
+        "2026-AU-0100",
+        "2026-AU-0100"
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Reclamación: la gestiona un supervisor"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 878,
+        "identificar": 0,
+        "hechos": 954,
+        "adjuntos": 0,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 776
+      },
+      "latency_s": 2.6
+    },
+    {
+      "id": "e038",
+      "category": [
+        "gestion_poliza",
+        "gestion_poliza"
+      ],
+      "customer_id": [
+        "C0010",
+        "C0010"
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        true,
+        true
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [
+        "Gestión sensible (cambio_cuenta): requiere verificación por una persona"
+      ],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 1289,
+        "identificar": 0,
+        "hechos": 916,
+        "adjuntos": 0,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 886
+      },
+      "latency_s": 3.1
+    },
+    {
+      "id": "e042",
+      "category": [
+        "otros",
+        "otros"
+      ],
+      "customer_id": [
+        null,
+        null
+      ],
+      "policy_number": [
+        null,
+        null
+      ],
+      "claim_number": [
+        null,
+        null
+      ],
+      "coverage": [
+        null,
+        null
+      ],
+      "covered": [
+        null,
+        null
+      ],
+      "flags": [
+        [],
+        []
+      ],
+      "escalate": [
+        false,
+        false
+      ],
+      "auto_sent": false,
+      "errors": [],
+      "reasons": [],
+      "step_ms": {
+        "anonimizar": 0,
+        "clasificar": 718,
+        "identificar": 0,
+        "hechos": 0,
+        "adjuntos": 0,
+        "cobertura": 0,
+        "reglas": 0,
+        "borrador": 0
+      },
+      "latency_s": 0.7
+    }
+  ]
+}
