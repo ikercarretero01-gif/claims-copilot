@@ -25,6 +25,14 @@ export default function Panel() {
   const [selected, setSelected] = useState<string | null>(null);
   const [reviewer, setReviewer] = useState("Gestor demo");
   const [offline, setOffline] = useState(false);
+  const [demo, setDemo] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/meta")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => setDemo(!!m?.demo_mode))
+      .catch(() => {});
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -80,6 +88,12 @@ export default function Panel() {
         </label>
       </header>
 
+      {demo && (
+        <div className="bg-sky-50 px-5 py-1.5 text-xs text-sky-900">
+          Demo con datos ficticios: los casos ya están procesados por la IA. Puedes revisarlos, editar y aprobar
+          respuestas; no se envía nada y la demo se reinicia sola.
+        </div>
+      )}
       {offline && (
         <div className="bg-red-600 px-5 py-1.5 text-xs text-white">
           No hay conexión con la API. Arráncala con: uvicorn claims_copilot.api:app

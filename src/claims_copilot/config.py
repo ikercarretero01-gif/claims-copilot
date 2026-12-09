@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     database_path: str = "var/claims_copilot.db"
     worker_delay_s: float = 20.0  # pausa entre casos: respeta las 15 peticiones/min de la capa gratuita
 
+    # Demo pública: arranca con una copia de casos ya procesados (data/demo), no
+    # acepta emails nuevos y no necesita clave de LLM. Cada reinicio la deja limpia.
+    demo_mode: bool = False
+    demo_snapshot_path: str = "data/demo/claims_demo.db"
+    web_dist_dir: str = "web/out"  # panel exportado; si existe, la API lo sirve en "/"
+
     azure_docintel_endpoint: str | None = None
     azure_docintel_key: str | None = None
 

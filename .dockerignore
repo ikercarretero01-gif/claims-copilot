@@ -1,0 +1,19 @@
+# Nunca dentro de la imagen
+.env
+.env.*
+!.env.example
+
+# Se regeneran o no hacen falta
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+var
+evals
+tests
+docs
+scripts
+web/node_modules
+web/.next
+web/out

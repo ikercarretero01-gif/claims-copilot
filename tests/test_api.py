@@ -124,3 +124,30 @@ def test_auto_answered_cases_close_without_review(client, service, repo):
     # el aviso de una respuesta automática no puede decir que la revisó una persona
     assert "generado automáticamente" in case["final_reply"]["body"]
     assert "revisada por una persona" not in case["final_reply"]["body"]
+
+
+def test_demo_mode_blocks_new_emails_and_serves_the_panel(service, tmp_path):
+    web = tmp_path / "web"
+    web.mkdir()
+    (web / "index.html").write_text("<!doctype html><title>Panel</title>", encoding="utf-8")
+    demo = TestClient(create_app(lambda: service, demo_mode=True, web_dir=web))
+    assert demo.get("/api/meta").json() == {"demo_mode": True}
+    assert demo.post("/api/emails", json=EMAIL).status_code == 403     # no gasta LLM
+    assert demo.get("/api/cases").status_code == 200                    # la API sigue por delante
+    assert "Panel" in demo.get("/").text                                # el panel en "/"
+
+
+def test_reset_demo_database_restores_the_snapshot(tmp_path, monkeypatch):
+    import sqlite3
+
+    from claims_copilot import runtime
+    from claims_copilot.config import get_settings
+
+    snapshot, db = tmp_path / "snap.db", tmp_path / "live.db"
+    sqlite3.connect(snapshot).execute("CREATE TABLE t (x)").connection.commit()
+    db.write_text("modificada por un visitante")
+    settings = get_settings()
+    monkeypatch.setattr(settings, "demo_snapshot_path", str(snapshot))
+    monkeypatch.setattr(settings, "database_path", str(db))
+    runtime.reset_demo_database()
+    assert db.read_bytes() == snapshot.read_bytes()
