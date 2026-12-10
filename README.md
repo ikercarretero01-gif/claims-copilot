@@ -2,9 +2,11 @@
 
 [![CI](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml)
 
+**Demo online:** [claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/) · datos ficticios; la primera carga puede tardar unos segundos (la aplicación se apaga cuando nadie la usa).
+
 > **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
 
-**Estado:** en construcción · fases 0-7 completadas (falta el despliegue).
+**Estado:** fases 0-8 completadas · desplegado en Azure.
 
 El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
 
@@ -20,7 +22,7 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 5 | Lectura de facturas y presupuestos (Gemini multimodal / Azure Document Intelligence) con validación en código | ✅ (parcial) |
 | 6 | API (FastAPI), cola y worker, estado persistente y panel del gestor (Next.js) | ✅ |
 | 7 | Evaluación en test, tiempos por paso y CI | ✅ |
-| 8 | Despliegue en Azure con IaC y CI/CD | |
+| 8 | Despliegue en Azure Container Apps (imagen construida y probada en GitHub Actions) | ✅ |
 
 ## Resultados hasta ahora
 
@@ -131,6 +133,26 @@ panel del gestor (Next.js) ◄── API: bandeja y ficha del caso ◄───�
 - **Panel del gestor**: bandeja con los casos de supervisor primero, ficha con email original, cliente y hechos, cobertura con artículos citados, documentos leídos con sus validaciones, borrador editable y registro de auditoría.
 - **Aviso de IA al enviar, no en el borrador**: el gestor no puede borrarlo sin querer y el texto es veraz ("revisada por una persona" solo si lo fue; las respuestas automáticas lo dicen y ofrecen hablar con un gestor).
 - **Seguridad**: un adjunto solo se sirve si figura en el email del caso (sin rutas arbitrarias). Pendiente para el despliegue: autenticación de gestores (Microsoft Entra ID).
+
+### Despliegue (Azure Container Apps)
+
+```
+git push ──► GitHub Actions: construye la imagen (Dockerfile de 2 etapas) y la prueba ──► GitHub Container Registry
+                                                                                                  │
+Azure Container Apps (Germany West Central, escala 0-1) ◄── descarga la imagen ◄──────────────────┘
+```
+
+- **Un solo contenedor**: FastAPI sirve la API y el panel de Next.js exportado como web estática.
+- **Modo demo**: arranca desde 14 casos ya procesados por la IA (`data/demo`), **no lleva ninguna clave** ni llama a ningún LLM, rechaza emails nuevos y se reinicia limpia. Los visitantes pueden hacer de gestor: revisar, editar y aprobar.
+- **Coste ~0**: plan de consumo con **escalado a cero** (sin visitas no consume) y sin almacenamiento de registros. Contrapartida: la primera visita tras un rato sin uso tarda unos segundos en arrancar.
+- **Seguridad**: imagen sin `.env`, usuario sin privilegios, solo HTTPS. En producción faltaría la autenticación de gestores (Microsoft Entra ID).
+
+Creación de la infraestructura (Azure CLI, también desde Cloud Shell):
+
+```bash
+az containerapp env create -n cae-claims-copilot -g rg-claims-copilot -l germanywestcentral --logs-destination none
+az containerapp create -n claims-copilot-demo -g rg-claims-copilot --environment cae-claims-copilot   --image ghcr.io/ikercarretero01-gif/claims-copilot:latest --target-port 8000 --ingress external   --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 1
+```
 
 ## Ejecutar
 
