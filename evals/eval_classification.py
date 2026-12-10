@@ -37,7 +37,7 @@ RESULTS = ROOT / "evals" / "results"
 def load_split(split: str) -> list[LabeledEmail]:
     ids = set(json.loads((EMAILS / "split.json").read_text(encoding="utf-8"))[split])
     with open(EMAILS / "emails.jsonl", encoding="utf-8") as f:
-        rows = [LabeledEmail.model_validate(json.loads(l)) for l in f if l.strip()]
+        rows = [LabeledEmail.model_validate(json.loads(line)) for line in f if line.strip()]
     return [r for r in rows if r.id in ids]
 
 

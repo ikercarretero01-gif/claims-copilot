@@ -100,7 +100,7 @@ def create_app(get_service=_default_service, demo_mode: bool | None = None,
         try:
             return s.detail(case_id)
         except CaseNotFound:
-            raise HTTPException(404, "Caso no encontrado")
+            raise HTTPException(404, "Caso no encontrado") from None
 
     @app.post("/api/cases/{case_id}/decision")
     def decide(case_id: str, body: DecisionIn, s: CaseService = Depends(svc)):
@@ -108,18 +108,18 @@ def create_app(get_service=_default_service, demo_mode: bool | None = None,
             return s.decide(case_id, body.decision, body.reviewer,
                             body.draft.model_dump() if body.draft else None, body.comment)
         except CaseNotFound:
-            raise HTTPException(404, "Caso no encontrado")
+            raise HTTPException(404, "Caso no encontrado") from None
         except InvalidTransition as exc:
-            raise HTTPException(409, str(exc))
+            raise HTTPException(409, str(exc)) from None
         except ValueError as exc:
-            raise HTTPException(422, str(exc))
+            raise HTTPException(422, str(exc)) from None
 
     @app.get("/api/cases/{case_id}/attachments/{filename}")
     def attachment(case_id: str, filename: str, s: CaseService = Depends(svc)):
         try:
             return FileResponse(s.attachment_path(case_id, filename))
         except CaseNotFound:
-            raise HTTPException(404, "Adjunto no disponible")
+            raise HTTPException(404, "Adjunto no disponible") from None
 
     # El panel, al final: las rutas /api/... tienen prioridad.
     if (web / "index.html").is_file():

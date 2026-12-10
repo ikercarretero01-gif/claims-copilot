@@ -28,5 +28,5 @@ def extract_references(text: str) -> References:
     return References(
         policy_numbers=_unique(m.upper() for m in POLICY_RE.findall(text)),
         claim_numbers=_unique(m.upper() for m in CLAIM_RE.findall(text)),
-        plates=_unique(f"{d} {l.upper()}" for d, l in PLATE_RE.findall(text)),
+        plates=_unique(f"{digits} {letters.upper()}" for digits, letters in PLATE_RE.findall(text)),
     )

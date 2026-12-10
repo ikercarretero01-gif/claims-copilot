@@ -23,12 +23,12 @@ def classification_report(pairs: list[tuple[str, str]], labels: list[str]) -> di
         recall = tp / actual if actual else 0.0
         f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
         per_class[label] = {"precision": precision, "recall": recall, "f1": f1, "support": actual}
-    present = [l for l in labels if per_class[l]["support"]]
+    present = [label for label in labels if per_class[label]["support"]]
     confusion = Counter((e, p) for e, p in pairs)
     return {
         "n": n,
         "accuracy": correct / n if n else 0.0,
-        "macro_f1": sum(per_class[l]["f1"] for l in present) / len(present) if present else 0.0,
+        "macro_f1": sum(per_class[label]["f1"] for label in present) / len(present) if present else 0.0,
         "per_class": per_class,
         "confusion": {f"{e} -> {p}": c for (e, p), c in sorted(confusion.items()) if e != p},
     }

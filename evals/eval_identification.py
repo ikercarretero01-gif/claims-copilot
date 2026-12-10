@@ -31,7 +31,7 @@ FIELDS = ("customer_id", "policy_number", "claim_number")
 def load_split(split: str) -> list[LabeledEmail]:
     ids = set(json.loads((EMAILS / "split.json").read_text(encoding="utf-8"))[split])
     with open(EMAILS / "emails.jsonl", encoding="utf-8") as f:
-        return [e for l in f if l.strip() and (e := LabeledEmail.model_validate(json.loads(l))).id in ids]
+        return [e for line in f if line.strip() and (e := LabeledEmail.model_validate(json.loads(line))).id in ids]
 
 
 def load_predicted_classification(split: str) -> dict[str, tuple[Category, str | None]]:

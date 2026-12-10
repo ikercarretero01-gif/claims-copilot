@@ -26,7 +26,7 @@ AI_NOTICE_AUTOMATIC = ("Esta respuesta se ha generado automáticamente con un si
                        "Si necesitas hablar con una persona, responde a este correo y te atenderá un gestor.")
 
 
-def finalize(reply: "DraftReply", reviewed: bool) -> "DraftReply":
+def finalize(reply: DraftReply, reviewed: bool) -> DraftReply:
     """Respuesta definitiva: el texto aprobado más el aviso de IA que corresponda."""
     notice = AI_NOTICE_REVIEWED if reviewed else AI_NOTICE_AUTOMATIC
     return DraftReply(subject=reply.subject, body=f"{reply.body.rstrip()}\n\n--\n{notice}")

@@ -2,6 +2,7 @@
 
 import pytest
 from fastapi.testclient import TestClient
+from test_graph import Recorder, covered, services
 
 from claims_copilot.api import create_app
 from claims_copilot.domain.cases import Category
@@ -10,8 +11,6 @@ from claims_copilot.graph import build_graph, make_checkpointer
 from claims_copilot.service import CaseService
 from claims_copilot.store import DONE, PENDING_REVIEW, PROCESSING, QUEUED, CaseStore
 from claims_copilot.worker import run
-
-from test_graph import Recorder, covered, repo, services  # noqa: F401  (repo es un fixture)
 
 EMAIL = {"id": "c1", "received_at": "2026-11-20T10:00:00", "from": "godoyteresa@example.com",
          "subject": "Fuga", "body": "Se ha roto una tubería en la cocina",

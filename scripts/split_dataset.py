@@ -27,7 +27,7 @@ def main() -> None:
 
     rng = random.Random(SEED)
     split = {"dev": [], "test": []}
-    for category, ids in sorted(by_category.items()):
+    for _category, ids in sorted(by_category.items()):
         ids = sorted(ids)
         rng.shuffle(ids)
         n_test = max(1, round(len(ids) * TEST_FRACTION))

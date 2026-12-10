@@ -24,7 +24,7 @@ def main() -> None:
     ap.add_argument("--decision", choices=["aprobar", "editar", "rechazar", "escalar"])
     args = ap.parse_args()
 
-    row = next(json.loads(l) for l in open(EMAILS, encoding="utf-8") if json.loads(l)["id"] == args.email_id)
+    row = next(json.loads(line) for line in open(EMAILS, encoding="utf-8") if json.loads(line)["id"] == args.email_id)
     email = Email.model_validate(row)
     app = build_graph(default_services(), make_checkpointer())
     cfg = {"configurable": {"thread_id": email.id}}

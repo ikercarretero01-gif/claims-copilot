@@ -14,10 +14,11 @@ from __future__ import annotations
 
 import operator
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Annotated, Any, Callable, TypedDict
+from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
@@ -273,14 +274,13 @@ def default_services(repo: InsuranceRepository | None = None) -> Services:
     """Servicios reales (Gemini, capa gratuita)."""
     from .config import get_settings
     from .coverage.assessment import CoverageAnalysis
+    from .documents.extractors import AzureDocumentIntelligenceExtractor, GeminiInvoiceExtractor
+    from .documents.models import InvoiceData
     from .identification.agent import IdentificationAgent
     from .llm import structured_llm
     from .rag.retriever import ConditionsRetriever, GeminiEmbedder
-    from .repository import JsonRepository
     from .reply import DraftReply as _Draft
-
-    from .documents.extractors import AzureDocumentIntelligenceExtractor, GeminiInvoiceExtractor
-    from .documents.models import InvoiceData
+    from .repository import JsonRepository
 
     settings = get_settings()
     repo = repo or JsonRepository()

@@ -8,7 +8,7 @@ una minoría de emails (ver evals/results/identification_hybrid_dev.json).
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 from ..domain.cases import Category, Email
 from ..repository import InsuranceRepository

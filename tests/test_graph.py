@@ -2,7 +2,6 @@
 
 from datetime import date
 
-import pytest
 from langgraph.types import Command
 
 from claims_copilot.business_rules import apply_rules
@@ -13,13 +12,7 @@ from claims_copilot.facts import CaseFacts
 from claims_copilot.graph import Services, build_graph, make_checkpointer
 from claims_copilot.identification.models import Identification
 from claims_copilot.reply import DraftReply
-from claims_copilot.repository import JsonRepository
 from claims_copilot.triage.classifier import ClassificationResult, EmailClassification
-
-
-@pytest.fixture(scope="module")
-def repo():
-    return JsonRepository()
 
 
 def make_email(body, sender="godoyteresa@example.com", subject="Asunto"):
@@ -54,7 +47,7 @@ class Recorder:
 
 def services(repo, rec, agent=None):
     return Services(repo=repo, classifier=rec, facts=rec, coverage=rec, drafter=rec,
-                    run_agent=agent or (lambda e, c, l, r: Identification(notes="agente")))
+                    run_agent=agent or (lambda email, category, line, redacted: Identification(notes="agente")))
 
 
 def covered(cov=Coverage.WATER_DAMAGE, ok=True):

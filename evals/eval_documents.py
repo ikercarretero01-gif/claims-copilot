@@ -37,7 +37,8 @@ def same(field: str, expected, predicted) -> bool:
     if field in ("base_amount", "vat_amount", "total"):
         return abs(float(expected) - float(predicted)) <= 0.01
     if field in ("supplier_name", "number", "supplier_tax_id"):
-        norm = lambda s: str(s).lower().replace(" ", "").replace(".", "").replace("-", "")
+        def norm(s):
+            return str(s).lower().replace(" ", "").replace(".", "").replace("-", "")
         return norm(expected) == norm(predicted)
     return str(expected) == str(predicted)
 

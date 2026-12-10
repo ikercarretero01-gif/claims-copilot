@@ -1,8 +1,10 @@
 # Copiloto de siniestros · Documento de diseño
 
-> **EN summary:** AI copilot for the claims and customer-service team of a home and car insurer. It reads incoming customer emails and attachments, identifies the customer's policy, checks coverage against the policy conditions (RAG), extracts data from documents, and prepares the claim file and a draft reply. A human handler approves every decision with financial or legal impact. Built with LangGraph, FastAPI and PostgreSQL, deployed on Azure, with GDPR-aware data handling, audit trail and an evaluation suite.
+> **EN summary:** AI copilot for the claims and customer-service team of a home and car insurer. It reads incoming customer emails and attachments, identifies the customer's policy, checks coverage against the policy conditions (RAG), extracts data from documents, and prepares the claim file and a draft reply. A human handler approves every decision with financial or legal impact. Built with LangGraph, FastAPI and Next.js, deployed on Azure Container Apps, with GDPR-aware data handling, audit trail and an evaluation suite.
 
-**Estado:** borrador v0.1 · **Fase:** 0 (diseño) · **Aseguradora (ficticia):** Nórtica Seguros
+**Estado:** v1.0 · implementado y desplegado · **Aseguradora (ficticia):** Nórtica Seguros
+
+Este documento se escribió antes de programar. Donde la implementación se apartó del plan, se indica la decisión final y el motivo (sección 12).
 
 ---
 
@@ -80,7 +82,7 @@ Las reglas viven **en código y configuración**, no en el prompt. El LLM puede 
 
 ```mermaid
 flowchart LR
-    E[Email del cliente] --> Q[(Cola de casos<br/>PostgreSQL)]
+    E[Email del cliente] --> Q[(Cola de casos<br/>SQLite)]
     Q --> W[Worker]
     subgraph W [Worker · grafo LangGraph]
         A[Anonimizar PII] --> C[Clasificar caso]
@@ -102,8 +104,8 @@ flowchart LR
 |---|---|---|
 | Orquestación | **LangGraph** | Bucle propio: sin pausas para aprobación, sin trazabilidad por pasos. Es además lo que piden las ofertas. |
 | Flujo vs agente | **Flujo fijo con pasos agénticos** donde aportan (elegir qué herramienta consultar) | Agente libre: menos predecible y más difícil de auditar, inaceptable en seguros. |
-| Cola | **Tabla en PostgreSQL** con bloqueo de filas (`SKIP LOCKED`) | Azure Service Bus: más "enterprise" pero otro servicio que pagar con el crédito; a este volumen PostgreSQL basta. Se documenta como evolución. |
-| Base de datos | **PostgreSQL + pgvector** | Base vectorial aparte: duplicar infraestructura para pocos documentos. |
+| Cola | **Tabla en SQLite** con toma atómica (`BEGIN IMMEDIATE`) *(plan inicial: PostgreSQL con `SKIP LOCKED`)* | Azure Service Bus: otro servicio que pagar; a este volumen una tabla basta. |
+| Base de datos | **SQLite** (bandeja y estado del grafo) e **índice vectorial en memoria** (27 fragmentos, NumPy) *(plan inicial: PostgreSQL + pgvector)* | Base vectorial aparte o PostgreSQL gestionado: coste fijo e infraestructura de más para pocos documentos. |
 | LLM | **Capa agnóstica**: Gemini (capa gratuita) por defecto; Azure OpenAI con solo cambiar la configuración | Atarse a un proveedor. Las suscripciones de estudiante apenas tienen cuota de Azure OpenAI. |
 | Entrada de email | **Buzón simulado** (endpoint que recibe emails en formato estándar) en el MVP; buzón real después | Buzón real desde el día 1: añade OAuth y complejidad antes de tener el núcleo. |
 | Panel | **Next.js** | Plantilla de servidor: menos profesional; Next.js ya lo dominas. |
@@ -112,16 +114,16 @@ flowchart LR
 
 Todos **sintéticos y realistas**; ninguno real.
 
-- **Clientes y pólizas:** ~50 clientes, pólizas de hogar y auto con modalidades, capitales, franquicias y fechas.
+- **Clientes y pólizas:** 50 clientes, 70 pólizas y 25 siniestros; pólizas de hogar y auto con modalidades, capitales, franquicias y fechas.
 - **Condiciones generales:** documento propio de Nórtica Seguros, redactado para el proyecto, inspirado en la estructura habitual de las condiciones del mercado sin copiar las de ninguna aseguradora.
-- **Emails de prueba:** ~60 emails variados, cada uno con su resultado esperado (clasificación, póliza, cobertura, acción). Sirven para desarrollar y para evaluar.
-- **Adjuntos:** facturas y partes generados como PDF; imágenes de daños de bancos de imágenes con licencia libre.
+- **Emails de prueba:** 46 emails variados, cada uno con su resultado esperado (clasificación, póliza, cobertura, alertas, escalado), separados en desarrollo (31) y test (15).
+- **Adjuntos:** facturas y presupuestos generados como PDF y como "foto de móvil", con respuesta correcta campo a campo y dos documentos con errores deliberados.
 
 ## 8. Seguridad y cumplimiento
 
 | Riesgo | Medida |
 |---|---|
-| Datos personales enviados al proveedor del LLM | Anonimización de DNI, IBAN, teléfonos, emails y matrículas antes de llamar al modelo; región de la UE en Azure |
+| Datos personales enviados al proveedor del LLM | Anonimización de DNI/NIE, IBAN, tarjetas, teléfonos y emails antes de llamar al modelo; región de la UE en Azure |
 | Inyección de instrucciones (en el email o en los adjuntos) | Contenido del cliente tratado siempre como datos; reglas en código; acciones con aprobación |
 | Decisiones automáticas con efecto sobre el cliente | Supervisión humana en todo lo que tenga impacto (art. 22 RGPD y AI Act) |
 | Alucinaciones sobre coberturas | Toda afirmación de cobertura cita la cláusula; si no la encuentra, lo dice |
@@ -142,7 +144,7 @@ Todos **sintéticos y realistas**; ninguno real.
 
 La evaluación de las piezas deterministas se ejecuta en CI; la que usa el LLM, bajo demanda para no gastar cuota.
 
-## 10. Plan de fases
+## 10. Plan de fases (completado)
 
 | Fase | Entregable |
 |---|---|
@@ -151,23 +153,30 @@ La evaluación de las piezas deterministas se ejecuta en CI; la que usa el LLM, 
 | 2 | Herramientas: identificar cliente y póliza, consultar estado de siniestros |
 | 3 | RAG sobre las condiciones generales con citas a la cláusula |
 | 4 | Grafo completo en LangGraph con reglas de negocio y pausa para aprobación humana |
-| 5 | Lectura de adjuntos (PDF e imágenes) |
+| 5 | Lectura de facturas y presupuestos (las fotos de daños quedaron fuera de alcance) |
 | 6 | API, cola, worker y panel del gestor |
-| 7 | Evaluación completa y observabilidad |
-| 8 | Despliegue en Azure con infraestructura como código, CI/CD y README final |
+| 7 | Evaluación en test, tiempos por paso y CI |
+| 8 | Despliegue en Azure Container Apps, imagen en CI y README final |
 
-## 11. Despliegue en Azure con coste casi cero
+## 11. Despliegue en Azure
 
-El despliegue es un **entorno de demostración**, no de producción con tráfico real. Objetivo: arquitectura profesional en Azure gastando una fracción mínima del crédito de estudiante.
+El despliegue es una **demo pública**, no un entorno de producción. Objetivo: coste prácticamente cero sin exponer ninguna clave.
 
-| Pieza | Servicio | Coste esperado | Motivo |
-|---|---|---|---|
-| API, panel y worker | **Azure Container Apps** (plan de consumo, escala a cero) | ~0 € | Incluye cada mes 180.000 vCPU-segundos y 2 millones de peticiones gratis; sin tráfico, no consume |
-| Imágenes Docker | **GitHub Container Registry** | 0 € | Azure Container Registry tiene coste fijo mensual; GHCR es gratis y se integra con GitHub Actions |
-| Base de datos | **Azure Database for PostgreSQL** (B1ms) **solo si** el portal confirma la oferta gratuita de 12 meses en esta suscripción; si no, PostgreSQL gratuito externo (Neon/Supabase) | 0 € | Es la pieza con coste fijo; se verifica el precio en el portal antes de crearla |
-| Secretos | **Key Vault** | céntimos | Práctica estándar en consultoras |
-| Logs y trazas | **Log Analytics / Application Insights** con retención mínima | céntimos | Volumen de demo muy bajo |
-| LLM | **Gemini** (capa gratuita) vía la capa agnóstica | 0 € | Las suscripciones de estudiante no suelen tener cuota de Azure OpenAI; cambiar a Azure OpenAI es configuración |
-| Control de gasto | **Presupuesto con alertas** (5 $ y 10 $) | 0 € | Se configura antes de crear nada |
+| Pieza | Servicio | Coste |
+|---|---|---|
+| API + panel (un contenedor) | **Azure Container Apps**, plan de consumo, escala 0-1, Germany West Central | ~0 € (cubierto por la cuota gratuita mensual) |
+| Imagen | **GitHub Container Registry**, construida y probada en GitHub Actions | 0 € |
+| Datos | Copia de 14 casos ya procesados dentro de la imagen (modo demo) | 0 € |
+| LLM | Ninguno en la demo: no lleva claves ni procesa emails nuevos | 0 € |
+| Registros | Desactivados (`--logs-destination none`) | 0 € |
 
-Toda la infraestructura se define con **Bicep** (infraestructura como código): se crea y se destruye con un comando, así que el entorno puede apagarse cuando no se esté enseñando.
+## 12. Del plan a la implementación
+
+| Plan inicial | Decisión final | Motivo |
+|---|---|---|
+| PostgreSQL + pgvector | SQLite + índice en memoria | 27 fragmentos y una demo no justifican una base gestionada con coste fijo. El checkpointer de LangGraph y la tabla de cola se cambian por PostgreSQL sin tocar el resto. |
+| Worker desplegado | Solo la API en la demo | La demo no procesa emails nuevos para no exponer una clave de LLM; el worker funciona en local. |
+| Key Vault, Application Insights | No usados | Sin secretos en la demo y sin tráfico real que observar; la auditoría guarda la duración de cada paso. |
+| Infraestructura con Bicep | Dos comandos de Azure CLI (en el README) | Dos recursos; Bicep sería la evolución natural en un proyecto real. |
+| Autenticación de gestores | No incluida | Datos ficticios y demo pública; en producción, Microsoft Entra ID. |
+| Lectura de fotos de daños | Fuera de alcance | Se priorizó lo que más valor aporta: facturas con validación y comparación de motores. |

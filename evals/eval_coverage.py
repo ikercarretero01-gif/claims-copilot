@@ -48,7 +48,7 @@ def main() -> int:
 
     ids = set(json.loads((EMAILS / "split.json").read_text(encoding="utf-8"))[args.split])
     with open(EMAILS / "emails.jsonl", encoding="utf-8") as f:
-        emails = [e for l in f if l.strip() and (e := LabeledEmail.model_validate(json.loads(l))).id in ids]
+        emails = [e for line in f if line.strip() and (e := LabeledEmail.model_validate(json.loads(line))).id in ids]
     emails = [e for e in emails if e.expected.category in CATEGORIES and e.expected.policy_number]
 
     rows = []

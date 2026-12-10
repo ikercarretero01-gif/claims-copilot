@@ -70,7 +70,7 @@ def test_classification_report():
 def test_split_is_disjoint_and_complete():
     root = Path(__file__).resolve().parents[1] / "data" / "emails"
     split = json.loads((root / "split.json").read_text(encoding="utf-8"))
-    ids = {json.loads(l)["id"] for l in open(root / "emails.jsonl", encoding="utf-8") if l.strip()}
+    ids = {json.loads(line)["id"] for line in open(root / "emails.jsonl", encoding="utf-8") if line.strip()}
     assert not set(split["dev"]) & set(split["test"])
     assert set(split["dev"]) | set(split["test"]) == ids
 
