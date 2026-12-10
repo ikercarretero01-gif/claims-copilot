@@ -4,8 +4,6 @@
 
 **Estado:** v1.0 · implementado y desplegado · **Aseguradora (ficticia):** Nórtica Seguros
 
-Este documento se escribió antes de programar. Donde la implementación se apartó del plan, se indica la decisión final y el motivo (sección 12).
-
 ---
 
 ## 1. Problema de negocio
@@ -104,8 +102,8 @@ flowchart LR
 |---|---|---|
 | Orquestación | **LangGraph** | Bucle propio: sin pausas para aprobación, sin trazabilidad por pasos. Es además lo que piden las ofertas. |
 | Flujo vs agente | **Flujo fijo con pasos agénticos** donde aportan (elegir qué herramienta consultar) | Agente libre: menos predecible y más difícil de auditar, inaceptable en seguros. |
-| Cola | **Tabla en SQLite** con toma atómica (`BEGIN IMMEDIATE`) *(plan inicial: PostgreSQL con `SKIP LOCKED`)* | Azure Service Bus: otro servicio que pagar; a este volumen una tabla basta. |
-| Base de datos | **SQLite** (bandeja y estado del grafo) e **índice vectorial en memoria** (27 fragmentos, NumPy) *(plan inicial: PostgreSQL + pgvector)* | Base vectorial aparte o PostgreSQL gestionado: coste fijo e infraestructura de más para pocos documentos. |
+| Cola | **Tabla en SQLite** con toma atómica (`BEGIN IMMEDIATE`) | Azure Service Bus: otro servicio que pagar; a este volumen una tabla basta. |
+| Base de datos | **SQLite** (bandeja y estado del grafo) e **índice vectorial en memoria** (27 fragmentos, NumPy) | Base vectorial aparte o PostgreSQL gestionado: coste fijo e infraestructura de más para pocos documentos. |
 | LLM | **Capa agnóstica**: Gemini (capa gratuita) por defecto; Azure OpenAI con solo cambiar la configuración | Atarse a un proveedor. Las suscripciones de estudiante apenas tienen cuota de Azure OpenAI. |
 | Entrada de email | **Buzón simulado** (endpoint que recibe emails en formato estándar) en el MVP; buzón real después | Buzón real desde el día 1: añade OAuth y complejidad antes de tener el núcleo. |
 | Panel | **Next.js** | Plantilla de servidor: menos profesional; Next.js ya lo dominas. |
@@ -169,14 +167,3 @@ El despliegue es una **demo pública**, no un entorno de producción. Objetivo: 
 | Datos | Copia de 14 casos ya procesados dentro de la imagen (modo demo) | 0 € |
 | LLM | Ninguno en la demo: no lleva claves ni procesa emails nuevos | 0 € |
 | Registros | Desactivados (`--logs-destination none`) | 0 € |
-
-## 12. Del plan a la implementación
-
-| Plan inicial | Decisión final | Motivo |
-|---|---|---|
-| PostgreSQL + pgvector | SQLite + índice en memoria | 27 fragmentos y una demo no justifican una base gestionada con coste fijo. El checkpointer de LangGraph y la tabla de cola se cambian por PostgreSQL sin tocar el resto. |
-| Worker desplegado | Solo la API en la demo | La demo no procesa emails nuevos para no exponer una clave de LLM; el worker funciona en local. |
-| Key Vault, Application Insights | No usados | Sin secretos en la demo y sin tráfico real que observar; la auditoría guarda la duración de cada paso. |
-| Infraestructura con Bicep | Dos comandos de Azure CLI (en el README) | Dos recursos; Bicep sería la evolución natural en un proyecto real. |
-| Autenticación de gestores | No incluida | Datos ficticios y demo pública; en producción, Microsoft Entra ID. |
-| Lectura de fotos de daños | Fuera de alcance | Se priorizó lo que más valor aporta: facturas con validación y comparación de motores. |

@@ -1,5 +1,7 @@
 # Copiloto de siniestros con IA
 
+**Español** · [English](README.en.md)
+
 [![CI](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml)
 [![Demo](https://img.shields.io/badge/demo-online-2563eb)](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776ab)
@@ -27,6 +29,8 @@ Copiloto para el equipo de siniestros de una aseguradora de hogar y auto (**Nór
 ![Arquitectura: entrada, grafo LangGraph y revisión humana](docs/architecture.png)
 
 Cada email entra por la API y espera en una cola; un worker lo procesa con un grafo de **LangGraph** que se **pausa** antes de responder y guarda su estado, de modo que el caso sobrevive a reinicios hasta que el gestor decide desde el panel. La API nunca llama a un LLM.
+
+La demo se despliega en **Azure Container Apps** a partir de una imagen Docker que GitHub Actions construye y prueba en cada cambio.
 
 ## Resultados
 
@@ -64,26 +68,26 @@ Son datos sintéticos y un conjunto pequeño: los números muestran que el siste
 
 ## Ejecutar en local
 
-**Demo, sin claves** (igual que la versión online):
+<details>
+<summary>Con Docker (demo, sin claves) o en modo desarrollo con Gemini</summary>
+
+**Demo**, igual que la versión online:
 
 ```bash
 docker build -t claims-copilot .
 docker run -p 8000:8000 claims-copilot      # http://localhost:8000
 ```
 
-**Desarrollo completo**, procesando emails con Gemini (requiere una clave gratuita de [Google AI Studio](https://aistudio.google.com/apikey) en `.env`; ver [.env.example](.env.example)):
+**Desarrollo**, procesando emails con Gemini (clave gratuita de [Google AI Studio](https://aistudio.google.com/apikey) en `.env`; ver [.env.example](.env.example)):
 
 ```bash
-python -m venv .venv && .venv\Scripts\activate          # en Linux/macOS: source .venv/bin/activate
 pip install -e ".[dev]"
 pytest                                                   # tests, sin red ni LLM
-
-uvicorn claims_copilot.api:app --port 8000               # 1. API
-python scripts/seed_demo.py && python -m claims_copilot.worker   # 2. encola 14 emails y los procesa
-cd web && npm ci && npm run build && npm start           # 3. panel en http://localhost:3000
+uvicorn claims_copilot.api:app --port 8000               # API
+python scripts/seed_demo.py && python -m claims_copilot.worker   # encola y procesa 14 emails
+cd web && npm ci && npm run build && npm start           # panel en http://localhost:3000
 ```
-
-Un caso suelto por consola: `python scripts/run_case.py e044 --decision aprobar`.
+</details>
 
 ## Estructura
 
@@ -176,24 +180,6 @@ En una colisión sin culpa del cliente, el modelo proponía "daños propios" (co
 La confianza por campo de Azure no separó el error (0,89, dentro del rango de los correctos). Con documentos limpios ambos empatan: en producción decidirían la residencia de datos y las garantías contractuales.
 </details>
 
-## Despliegue
-
-`git push` → GitHub Actions construye la imagen (Dockerfile de dos etapas), la **arranca y la prueba** y la publica en GitHub Container Registry → **Azure Container Apps** (Germany West Central, plan de consumo, escala 0-1, sin almacenamiento de registros). FastAPI sirve la API y el panel exportado: un solo contenedor sin claves, con usuario sin privilegios y solo HTTPS.
-
-<details>
-<summary>Comandos (Azure CLI)</summary>
-
-```bash
-az containerapp env create -n cae-claims-copilot -g rg-claims-copilot -l germanywestcentral --logs-destination none
-az containerapp create -n claims-copilot-demo -g rg-claims-copilot --environment cae-claims-copilot \
-  --image ghcr.io/ikercarretero01-gif/claims-copilot:latest --target-port 8000 --ingress external \
-  --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 1
-
-# nueva versión
-az containerapp update -n claims-copilot-demo -g rg-claims-copilot --image ghcr.io/ikercarretero01-gif/claims-copilot:<commit>
-```
-</details>
-
 ## Limitaciones
 
 - Datos sintéticos y conjunto de test pequeño (15 emails).
@@ -201,11 +187,7 @@ az containerapp update -n claims-copilot-demo -g rg-claims-copilot --image ghcr.
 - No se analizan las fotos de daños, solo facturas y presupuestos.
 - SQLite basta para una demo; para varios workers, PostgreSQL (el checkpointer y la cola se cambian sin tocar el resto).
 
-El diseño completo, con el problema de negocio, las reglas y las decisiones que cambiaron por el camino, está en [docs/diseno.md](docs/diseno.md).
-
-## English summary
-
-AI copilot for the claims team of a fictional home and car insurer. It anonymises incoming emails, classifies them, identifies the customer and policy, reads and validates invoices (Azure AI Document Intelligence / Gemini), checks coverage with RAG over the policy conditions with verified citations, applies business rules in code and drafts a reply that a human handler approves, edits, rejects or escalates, with a full audit trail. On a held-out test set it escalated 100 % of risky cases and never auto-answered one that needed a human. Stack: LangGraph, FastAPI, Next.js, Docker, Azure Container Apps. **[Live demo](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/)** (synthetic data).
+El diseño completo (problema de negocio, reglas, arquitectura y seguridad) está en [docs/diseno.md](docs/diseno.md).
 
 ## Licencia
 
