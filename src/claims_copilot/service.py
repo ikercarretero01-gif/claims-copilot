@@ -94,7 +94,7 @@ class CaseService:
             coverage.pop("retrieved", None)  # fragmentos completos del RAG: pesan y el gestor ve las citas
         return {
             **row,
-            "email": to_jsonable(values.get("email")) if values.get("email") else None,
+            "email": self._email_with_availability(case_id, values.get("email")),
             "pii_found": values.get("pii_found", []),
             "classification": to_jsonable(values.get("classification")),
             "identification": to_jsonable(values.get("identification")),
@@ -109,6 +109,15 @@ class CaseService:
             "errors": values.get("errors", []),
             "awaiting_review": bool(snapshot.next),
         }
+
+    def _email_with_availability(self, case_id: str, email) -> dict | None:
+        """El email, indicando qué adjuntos existen de verdad (los datos de prueba no incluyen las fotos)."""
+        if email is None:
+            return None
+        data = to_jsonable(email)
+        for att in data.get("attachments", []):
+            att["available"] = (self.attachments_dir / case_id / att["filename"]).is_file()
+        return data
 
     def decide(self, case_id: str, decision: str, reviewer: str, draft: dict | None = None,
                comment: str | None = None) -> dict:

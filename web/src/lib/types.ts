@@ -42,7 +42,7 @@ export interface CaseDetail extends CaseRow {
     from: string;
     subject: string;
     body: string;
-    attachments: { filename: string; kind: string }[];
+    attachments: { filename: string; kind: string; available?: boolean }[];
   } | null;
   pii_found: string[];
   classification: { rationale: string; category: string; line: string | null } | null;

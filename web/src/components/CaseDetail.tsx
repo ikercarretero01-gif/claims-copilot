@@ -147,7 +147,16 @@ export default function CaseDetail({ id, reviewer, onChanged }: { id: string; re
           <pre className="max-h-72 overflow-auto whitespace-pre-wrap font-sans text-sm leading-relaxed">{c.email?.body}</pre>
           {!!c.email?.attachments.length && (
             <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3">
-              {c.email.attachments.map((a) => (
+              {c.email.attachments.map((a) =>
+                a.available === false ? (
+                  <span
+                    key={a.filename}
+                    title="Este adjunto no está incluido en los datos de prueba"
+                    className="rounded-md bg-slate-50 px-2 py-1 text-xs text-slate-400"
+                  >
+                    📎 {a.filename} <span>({a.kind}, no incluido en la demo)</span>
+                  </span>
+                ) : (
                 <a
                   key={a.filename}
                   href={`/api/cases/${c.id}/attachments/${encodeURIComponent(a.filename)}`}
@@ -156,7 +165,8 @@ export default function CaseDetail({ id, reviewer, onChanged }: { id: string; re
                 >
                   📎 {a.filename} <span className="text-slate-400">({a.kind})</span>
                 </a>
-              ))}
+                ),
+              )}
             </div>
           )}
           {c.pii_found.length > 0 && (

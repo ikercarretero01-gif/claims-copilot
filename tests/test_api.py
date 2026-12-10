@@ -151,3 +151,14 @@ def test_reset_demo_database_restores_the_snapshot(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "database_path", str(db))
     runtime.reset_demo_database()
     assert db.read_bytes() == snapshot.read_bytes()
+
+
+def test_detail_marks_which_attachments_exist(client, service, tmp_path):
+    client.post("/api/emails", json={**EMAIL, "attachments": [{"filename": "factura.pdf", "kind": "factura"},
+                                                              {"filename": "foto.jpg", "kind": "foto"}]})
+    run(service, delay_s=0, once=True)
+    folder = tmp_path / "attachments" / "c1"
+    folder.mkdir(parents=True)
+    (folder / "factura.pdf").write_bytes(b"%PDF")
+    atts = {a["filename"]: a["available"] for a in client.get("/api/cases/c1").json()["email"]["attachments"]}
+    assert atts == {"factura.pdf": True, "foto.jpg": False}

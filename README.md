@@ -1,14 +1,72 @@
-# Copiloto de siniestros · Nórtica Seguros
+# Copiloto de siniestros con IA
 
 [![CI](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/ikercarretero01-gif/claims-copilot/actions/workflows/ci.yml)
 
-**Demo online:** [claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/) · datos ficticios; la primera carga puede tardar unos segundos (la aplicación se apaga cuando nadie la usa).
+Copiloto para el equipo de siniestros de una aseguradora de hogar y auto (**Nórtica Seguros, ficticia**). Lee los emails de los clientes y sus adjuntos, identifica la póliza, comprueba la cobertura en las condiciones generales y deja preparado el caso y la respuesta para que **un gestor lo revise y decida**.
 
-> **EN:** AI copilot for the claims and customer-service team of a (fictional) home and car insurer. It triages incoming customer emails, identifies the policy, checks coverage against the policy conditions, reads attachments and prepares the claim file for a human handler to approve. Work in progress.
+**▶ [Demo online](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/)**: puedes hacer de gestor y revisar, editar y aprobar casos. Datos ficticios; la primera carga puede tardar unos segundos porque la aplicación se apaga cuando nadie la usa.
 
-**Estado:** fases 0-8 completadas · desplegado en Azure.
+![Recorrido por el panel del gestor](docs/demo.gif)
 
-El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad y plan) está en [docs/diseno.md](docs/diseno.md).
+## Qué hace
+
+1. **Anonimiza** el email (DNI, IBAN, tarjetas, teléfonos, emails) antes de que lo vea ningún LLM.
+2. **Clasifica** la petición (nuevo siniestro, consulta, reclamación, cambio de cuenta...) e **identifica** cliente, póliza y siniestro.
+3. **Lee las facturas y presupuestos** adjuntos (Azure AI Document Intelligence o Gemini) y **valida** en código CIF, IVA y totales.
+4. **Valora la cobertura** con RAG sobre las condiciones generales, citando el artículo; las citas se verifican.
+5. Aplica **reglas de negocio en código**: póliza no vigente, fuera de plazo, importe alto (perito), identidad no verificada, intento de manipulación...
+6. **Redacta la respuesta** y se detiene: el gestor aprueba, edita, rechaza o escala. Solo las consultas de bajo riesgo de clientes verificados se responden solas. Todo queda en un **registro de auditoría**.
+
+**Principio de diseño: la IA propone, el código aplica las reglas y la persona decide.**
+
+## Arquitectura
+
+```mermaid
+flowchart LR
+    E[Email + adjuntos] --> API[API FastAPI]
+    API --> Q[(Cola SQLite)]
+    Q --> W[Worker]
+    subgraph G[Grafo LangGraph]
+        A[Anonimizar] --> C[Clasificar] --> I[Identificar] --> H[Hechos] --> D[Adjuntos] --> R[Cobertura RAG] --> N[Reglas] --> B[Borrador] --> P{Revisión humana}
+    end
+    W --> G
+    P -.estado guardado.-> S[(Checkpointer SQLite)]
+    UI[Panel Next.js] <--> API
+    API -- decisión del gestor --> P
+```
+
+## Resultados (evaluación final en 15 emails de test no usados para ajustar)
+
+| Métrica | Resultado |
+|---|---|
+| Categoría, cliente, póliza, siniestro y cobertura | 100 % |
+| Casos de riesgo escalados a supervisor | 100 % (sin falsas alarmas de escalado) |
+| Respuestas automáticas que debían haber ido a una persona | 0 |
+| Alertas | 93 % (1 falsa alarma, en el sentido seguro) |
+| Tiempo por email | mediana 4,2 s · p95 11,6 s |
+
+Son datos sintéticos y un conjunto pequeño: los números muestran que el sistema generaliza a casos no vistos, no que sea perfecto. El detalle de cada evaluación (clasificación, identificación, RAG, documentos, Gemini frente a Azure) está más abajo.
+
+## Decisiones que importan
+
+- **Híbrido antes que agente**: la identificación usa reglas y solo recurre al agente LLM cuando no bastan: más acierto que el agente solo (96,8 % frente a 93,5 %), 13 % de los emails con LLM y ~85 % menos tokens.
+- **Lo que se puede decidir con datos, en código**: vigencia, plazos, carencias, culpa en colisiones, importes y escalado. El LLM interpreta; no decide.
+- **Validaciones que no dependen del modelo**: una factura con el CIF o los totales mal leídos no pasa, venga de Gemini o de Azure.
+- **Comparación medida, no supuesta**: Gemini y Azure Document Intelligence empatan con estos documentos; la confianza por campo de Azure no separó el único error, así que la red principal son las validaciones.
+- **Transparencia (AI Act)**: el aviso de IA se añade al enviar y es veraz (distinto si lo revisó una persona o fue automático).
+- **Demo sin claves**: la versión pública muestra casos ya procesados, no llama a ningún LLM y se reinicia limpia; coste ~0 € con escalado a cero.
+
+## Tecnologías
+
+Python · LangGraph · LangChain · Gemini (capa gratuita) · RAG con embeddings · Azure AI Document Intelligence · FastAPI · SQLite · Next.js + TypeScript + Tailwind · pytest · GitHub Actions · Docker · Azure Container Apps
+
+> **EN:** AI copilot for the claims team of a fictional home and car insurer. It anonymises incoming emails, classifies them, identifies the customer and policy, reads and validates invoices (Azure AI Document Intelligence / Gemini), checks coverage with RAG over the policy conditions with verified citations, applies business rules in code and drafts a reply that a human handler approves, edits, rejects or escalates, with a full audit trail. On a held-out test set it escalated 100 % of risky cases and never auto-answered one that needed a human. Stack: LangGraph, FastAPI, Next.js, Azure Container Apps. **[Live demo](https://claims-copilot-demo.icycoast-4973620f.germanywestcentral.azurecontainerapps.io/)** (synthetic data).
+
+El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, seguridad) está en [docs/diseno.md](docs/diseno.md).
+
+---
+
+# Detalle técnico
 
 ## Progreso
 
@@ -24,7 +82,7 @@ El diseño completo (problema de negocio, casos de uso, reglas, arquitectura, se
 | 7 | Evaluación en test, tiempos por paso y CI | ✅ |
 | 8 | Despliegue en Azure Container Apps (imagen construida y probada en GitHub Actions) | ✅ |
 
-## Resultados hasta ahora
+## Resultados detallados
 
 Clasificación de emails en 7 categorías con Gemini (capa gratuita) y salida estructurada validada con Pydantic, sobre un dataset propio de 46 emails etiquetados (separado en desarrollo y test):
 
